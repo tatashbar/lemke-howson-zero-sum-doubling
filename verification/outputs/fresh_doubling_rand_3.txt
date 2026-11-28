@@ -1,0 +1,1 @@
+rand 3: 200 instances, ell distribution {1: 145, 2: 52, 3: 3}; counterexamples 0; smallest margin of the pivot counts 4; piece counts checked on 57 instances, smallest margin 0

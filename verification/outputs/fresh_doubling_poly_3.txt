@@ -1,0 +1,1 @@
+poly 3 #0: G 4x2, ell = 4; LH rows [16, 12, 13, 13, 16, 12, 13, 13]; LH cols [12, 16, 12, 16]; pieces rows None; pieces cols None; OK

@@ -1,0 +1,2 @@
+adsulp 5 #0: G 5x5, ell = 25; LH rows [52, 53, 57, 61, 69, 52, 53, 57, 61, 69]; LH cols [52, 55, 59, 63, 71, 52, 55, 59, 63, 71]; pieces rows None; pieces cols None; OK
+adsulp 5 #1: G 5x5, ell = 31; LH rows [64, 65, 69, 77, 89, 64, 65, 69, 77, 89]; LH cols [64, 67, 71, 79, 91, 64, 67, 71, 79, 91]; pieces rows None; pieces cols None; OK

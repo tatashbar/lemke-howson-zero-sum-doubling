@@ -1,0 +1,9 @@
+special n 1 sets 1 facts (a),(b),(c) hold, both blocks, all i0 and j0
+special n 2 sets 3 facts (a),(b),(c) hold, both blocks, all i0 and j0
+special n 3 sets 7 facts (a),(b),(c) hold, both blocks, all i0 and j0
+special n 4 sets 15 facts (a),(b),(c) hold, both blocks, all i0 and j0
+special n 5 sets 31 facts (a),(b),(c) hold, both blocks, all i0 and j0
+special n 6 sets 63 facts (a),(b),(c) hold, both blocks, all i0 and j0
+special n 7 sets 127 facts (a),(b),(c) hold, both blocks, all i0 and j0
+special n 8 sets 255 facts (a),(b),(c) hold, both blocks, all i0 and j0
+special n 9 sets 511 facts (a),(b),(c) hold, both blocks, all i0 and j0

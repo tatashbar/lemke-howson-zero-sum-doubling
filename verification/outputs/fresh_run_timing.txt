@@ -1,0 +1,54 @@
+Every command of the README, run once from a fresh copy of the folder outside the project (Python 3.11.0, Windows).
+The machine was running other jobs, so the times are upper estimates.
+
+python program_C_third/lh_verify.py 6
+    exit code 0, 116 seconds, output in fresh_C_table_n1_to_6.txt
+python program_C_third/lh_verify.py brute 4
+    exit code 0, 148 seconds, output in fresh_C_pivot_free_n1_to_4.txt
+python program_A_original/lh_blocks.py 6
+    exit code 0, 38 seconds, output in fresh_A_table_n1_to_6.txt
+python program_B_second_reader/lh2.py 9
+    exit code 0, 86 seconds, output in fresh_B_table_n1_to_9.txt
+python referee_checks/check_lemmas.py 6
+    exit code 0, 30 seconds, output in fresh_referee_check_lemmas_6.txt
+python program_A_original/verify_special.py 7 5
+    exit code 0, 71 seconds, output in fresh_A_verify_special_7_5.txt
+python program_B_second_reader/checks2.py special 9
+    exit code 0, 382 seconds, output in fresh_B_checks2_special_9.txt
+python referee_checks/check_param.py 800 1 -3 3
+    exit code 0, 92 seconds, output in fresh_referee_check_param_800_1.txt
+python referee_checks/check_doubling.py rand 9 200 1
+    exit code 0, 245 seconds, output in fresh_doubling_rand_9.txt
+python referee_checks/check_doubling.py rand 3 200 1
+    exit code 0, 224 seconds, output in fresh_doubling_rand_3.txt
+python referee_checks/check_doubling.py poly 3 1 1
+    exit code 0, 2 seconds, output in fresh_doubling_poly_3.txt
+python referee_checks/check_doubling.py poly 5 1 1
+    exit code 0, 2 seconds, output in fresh_doubling_poly_5.txt
+python referee_checks/check_doubling.py poly 8 1 1
+    exit code 0, 9 seconds, output in fresh_doubling_poly_8.txt
+python referee_checks/check_doubling.py poly 12 1 1
+    exit code 0, 20 seconds, output in fresh_doubling_poly_12.txt
+python referee_checks/check_doubling.py polyT 4 3 1
+    exit code 0, 2 seconds, output in fresh_doubling_polyT_4.txt
+python referee_checks/check_doubling.py polyT 7 3 1
+    exit code 0, 7 seconds, output in fresh_doubling_polyT_7.txt
+python referee_checks/check_doubling.py adsulp 3 20 1
+    exit code 0, 22 seconds, output in fresh_doubling_adsulp_3.txt
+python referee_checks/check_doubling.py adsulp 4 6 1
+    exit code 0, 24 seconds, output in fresh_doubling_adsulp_4.txt
+python referee_checks/check_doubling.py adsulp 5 2 1
+    exit code 0, 36 seconds, output in fresh_doubling_adsulp_5.txt
+python referee_checks/murty_check.py 6 5
+    exit code 0, 303 seconds, output in fresh_referee_murty_check_6_5.txt
+python referee_checks/goldfarb_check.py 5
+    exit code 0, 183 seconds, output in fresh_referee_goldfarb_check_5.txt
+
+The two commands that take longest were run once, from an earlier fresh unzip of the same program files:
+
+python program_B_second_reader/checks2.py nondeg 5
+    exit code 0, 4179 seconds, output in fresh_B_checks2_nondeg_5.txt
+python program_C_third/lh_verify.py 9
+    exit code 0, 1312 seconds, output in fresh_C_table_n1_to_9.txt
+
+ALL COMMANDS DONE

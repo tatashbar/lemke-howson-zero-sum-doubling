@@ -1,0 +1,24 @@
+n = 1, p = 3, C = 16 p^(2n+2): 1 subsets, 1 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 1, p = 3, C = p^n + 1: 1 subsets, 1 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 1, p = 4, C = 16 p^(2n+2): 1 subsets, 1 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 1, p = 4, C = p^n + 1: 1 subsets, 1 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 2, p = 3, C = 16 p^(2n+2): 3 subsets, 6 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 2, p = 3, C = p^n + 1: 3 subsets, 6 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 2, p = 4, C = 16 p^(2n+2): 3 subsets, 6 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 2, p = 4, C = p^n + 1: 3 subsets, 6 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 3, p = 3, C = 16 p^(2n+2): 7 subsets, 21 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 3, p = 3, C = p^n + 1: 7 subsets, 21 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 3, p = 4, C = 16 p^(2n+2): 7 subsets, 21 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 3, p = 4, C = p^n + 1: 7 subsets, 21 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 4, p = 3, C = 16 p^(2n+2): 15 subsets, 60 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 4, p = 3, C = p^n + 1: 15 subsets, 60 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 4, p = 4, C = 16 p^(2n+2): 15 subsets, 60 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 4, p = 4, C = p^n + 1: 15 subsets, 60 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 5, p = 3, C = 16 p^(2n+2): 31 subsets, 155 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 5, p = 3, C = p^n + 1: 31 subsets, 155 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 5, p = 4, C = 16 p^(2n+2): 31 subsets, 155 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 5, p = 4, C = p^n + 1: 31 subsets, 155 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 6, p = 3, C = 16 p^(2n+2): 63 subsets, 378 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 6, p = 3, C = p^n + 1: 63 subsets, 378 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 6, p = 4, C = 16 p^(2n+2): 63 subsets, 378 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct
+n = 6, p = 4, C = p^n + 1: 63 subsets, 378 pairs (i0, S): Lemmas 3, 4, 5 hold exactly; lambda_S, s_S, mu_S, w_S pairwise distinct

@@ -1,0 +1,4 @@
+d = 2: 4 vertices; shadow on (x_(d-1), x_d): 4 vertices (2^d = 4); pieces of the parametric value over all t: 2; game G 5x3: l = 4; doubled game 10x6: fewest pivots over row labels 14, over column labels 14, most 16
+d = 3: 8 vertices; shadow on (x_(d-1), x_d): 8 vertices (2^d = 8); pieces of the parametric value over all t: 4; game G 7x4: l = 6; doubled game 14x8: fewest pivots over row labels 23, over column labels 24, most 28
+d = 4: 16 vertices; shadow on (x_(d-1), x_d): 16 vertices (2^d = 16); pieces of the parametric value over all t: 8; game G 9x5: l = 12; doubled game 18x10: fewest pivots over row labels 39, over column labels 40, most 56
+d = 5: 32 vertices; shadow on (x_(d-1), x_d): 32 vertices (2^d = 32); pieces of the parametric value over all t: 16; game G 11x6: l = 22; doubled game 22x12: fewest pivots over row labels 66, over column labels 64, most 100

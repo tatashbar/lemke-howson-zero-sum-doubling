@@ -1,0 +1,1 @@
+entries in [-3, 3]: 800 games, 4770 paths, 2376 with ties; largest ell 6; smallest L - (ell - 2) = 3 (L = 2, ell = 1); no violation of Theorem 2

@@ -1,0 +1,5 @@
+nondeg n 1 x-polytope simple: (True, 4) | y-polytope simple: (True, 4)
+nondeg n 2 x-polytope simple: (True, 17) | y-polytope simple: (True, 16)
+nondeg n 3 x-polytope simple: (True, 68) | y-polytope simple: (True, 64)
+nondeg n 4 x-polytope simple: (True, 265) | y-polytope simple: (True, 256)
+nondeg n 5 x-polytope simple: (True, 1040) | y-polytope simple: (True, 1024)

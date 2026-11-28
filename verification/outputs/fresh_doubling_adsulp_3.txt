@@ -1,0 +1,1 @@
+adsulp 3: 20 instances, ell distribution {7: 20}; counterexamples 0; smallest margin of the pivot counts 10; piece counts checked on 0 instances, smallest margin None

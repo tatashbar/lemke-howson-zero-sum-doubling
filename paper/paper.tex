@@ -1,0 +1,743 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\emergencystretch=2em
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\T}{^{\top}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\val}{val}
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={A doubling construction that makes the Lemke-Howson algorithm exponential from every starting label on zero-sum games}}
+
+% The affiliation is left blank for the author to fill in.
+\title{A doubling construction that makes the Lemke--Howson algorithm\\ exponential from every starting
+label on zero-sum games}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1, 28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a zero-sum game, the Lemke--Howson path with missing label $k$ follows the solutions of a linear program
+with a parametric objective, in which strategy $k$ receives a bonus that shrinks to zero; its length is at
+least the number of linear pieces of the parametric value function, minus two. That parametric paths can be
+exponentially long is classical (Murty; Goldfarb), so one exponentially long label is not new. This note
+gives a doubling construction that makes all labels long at once. From any matrix $G$ and vector $b$ for
+which the value of the parametrised zero-sum game $G-t\,\one b\T$ has $\ell$ linear pieces for $t\ge2$, we
+build a
+zero-sum game of twice the size on which every Lemke--Howson path, for every missing label of either player
+and every tie-breaking rule, has at least $\ell-2$ pivots. Applied to the rank-1 games of Adsul, Garg,
+Mehta, Sohoni and von Stengel (whose matrix is Murty's triangular matrix, rescaled) this gives explicit
+$2n\times 2n$ zero-sum games with integer payoffs of $O(n)$ bits and at least $2^n-3$ pivots from each of
+the $4n$ labels, although the games can be solved in polynomial time by linear programming. This addresses a
+point left open in the conclusions of Savani and von Stengel (2006). Exact computations for $n\le 9$ give
+path lengths between $2^{\,n+1}$ and $3\cdot 2^{\,n}-1$. The proofs were checked by independent AI-assisted
+readings, step by step, and have not yet been peer reviewed. The statements were not found in a bounded
+literature search, in which Murty's papers were read and Goldfarb's could not be read at the source.
+\end{abstract}
+
+\section{Introduction}
+
+The Lemke--Howson (LH) algorithm \cite{LH} finds one Nash equilibrium of a bimatrix game by complementary
+pivoting. Savani and von Stengel \cite{SvS04,SvS} constructed $d\times d$ games on which every LH path, for
+every choice of the missing label, has length at least proportional to $\varphi^{3d/4}\approx 1.43^{d}$.
+Their games are not zero-sum. In the conclusions of \cite{SvS} (and in Section~1.4 of Savani's thesis
+\cite{SavaniThesis}) the zero-sum case is discussed and left aside: Lemke's algorithm applied to a linear
+program is the self-dual parametric simplex method, for which Murty \cite{Murty} and Goldfarb
+\cite{Goldfarb} gave exponential examples, but, in the authors' words, these results ``do not extend to the
+LH algorithm''. They give two reasons. First, the long path in those examples is a path of Lemke's algorithm
+that is not an LH path. Second, the examples live on a deformed cube whose long path has its two ends joined
+by an edge, so that, even if an LH path could imitate it, the LH path for another label would be short.
+
+This note addresses both points. For a matrix $G\in\R^{r\times c}$ and a vector $b\in\R^c$ let
+\[
+\val(t)=\text{the value of the zero-sum game } G-t\,\one b\T \qquad(t\in\R),
+\]
+a concave piecewise linear function of $t$. Let $B=\max_{i,j}|G_{ij}|+\max_j|b_j|$, let $C>3B$, let
+$\sigma=-b-C\one$, and define the $2r\times 2c$ matrix
+\begin{equation}\label{eq:Q}
+Q(G,b,C)=\begin{pmatrix} G & \one\sigma\T\\ \one\sigma\T & G\end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Doubling]\label{thm:main}
+Let $\ell$ be the number of linear pieces of $\val$ on $[2,\infty)$. On the zero-sum game $(Q,-Q)$ with
+$Q=Q(G,b,C)$, every Lemke--Howson pivot sequence has at least $\ell-1$ pivots if the missing label is a row,
+and at least $\ell-2$ pivots if it is a column. This holds for each of the $2r+2c$ labels.
+\end{theorem}
+
+\begin{corollary}[An explicit family]\label{cor:family}
+For every $n\ge1$ let $Q_n=Q(A,b,C)$ with the $n\times n$ matrix $A$ and the vector $b$ of
+Section~\ref{sec:family} and $C=16\cdot 3^{\,2n+2}$. Then $Q_n$ is a $2n\times 2n$ integer matrix with entries
+of absolute value less than $17\cdot 3^{\,2n+2}$, and on the zero-sum game $(Q_n,-Q_n)$ every Lemke--Howson
+pivot sequence, for each of the $4n$ labels, has at least $2^n-3$ pivots.
+\end{corollary}
+
+``Lemke--Howson pivot sequence'' is made precise in Definition~\ref{def:seq}. It covers the algorithm as
+described in \cite{vS02,SvS} for nondegenerate games, and its lexicographic versions for degenerate games.
+In terms of the number $N=2n$ of pure strategies of each player, Corollary~\ref{cor:family} says that the
+algorithm needs at least $2^{N/2}-3$ pivots on $N\times N$ zero-sum games whose entries are integers of
+$O(N)$ bits. The entries are exponentially large in $N$; only their bit length is linear. The total input has
+$L=\Theta(N^3)$ bits, so the bound is $2^{\Omega(L^{1/3})}$ in the input size. We do not know whether
+polynomially bounded entries suffice.
+
+\paragraph{What is and what is not claimed as a contribution.}
+(i) A tool, Theorem~\ref{thm:param}: on a zero-sum game the LH path with missing label $k$ is at least as
+long, up to two steps, as the parametric-objective path of that player's linear program in the coordinate
+direction $k$. This is the homotopy reading of the LH algorithm (see \cite{GPS}) in the zero-sum case. It may
+be known to specialists; we did not find it stated. (ii) The doubling, Theorem~\ref{thm:main}: any
+parametrised zero-sum game whose value has $\ell$ pieces gives a zero-sum game of twice the size on which
+the paths from all labels of both players have at least $\ell-2$ pivots. This removes the second obstacle
+named above. (Throughout, the pieces are counted for $t\ge2$. This is a normalisation: replacing $b$ by a
+positive multiple rescales $t$, so any range of positive parameters can be brought into $[2,\infty)$.) (iii) One explicit instance with integer entries of $O(n)$ bits, Corollary~\ref{cor:family}.
+
+Not new, and not claimed: one exponentially long label (by the sketch in Section~\ref{sec:related}, it
+follows from the classical examples together with the tool; Section~\ref{sec:comp} checks this by exact
+computation on Murty's own example); the matrix $A$, which is Murty's triangular matrix rescaled
+\cite{Murty78,Murty,MurtyBook}, used for rank-1 games by Adsul et al.\ \cite{AGMSvS}; Lemma~\ref{lem:a} and
+the number $2^n-1$ of pieces for that matrix, which are Murty's theorem \cite{Murty} in game form; and the
+existence of exponentially long parametric linear programs \cite{Murty,Goldfarb,Black}. The bound $2^n-3$ of
+Corollary~\ref{cor:family} is the doubling applied to Murty's phenomenon.
+
+\section{The algorithm}\label{sec:alg}
+
+Let $M\in\R^{m\times n}$. In the zero-sum game $(M,-M)$ the row player chooses $x\in\Delta_m$ and receives
+$x\T M y$, the column player chooses $y\in\Delta_n$ and receives $-x\T M y$. The payoffs sum to zero exactly.
+The labels are $1,\dots,m$ for the rows and $m+1,\dots,m+n$ for the columns.
+
+Choose constants $\gamma,\gamma'$ so that $M^{+}:=M+\gamma\,\one\one\T$ and $M^{-}:=-M+\gamma'\,\one\one\T$ are
+positive, and let
+\[
+P=\{x\in\R^m: x\ge 0,\ (M^{-})\T x\le \one\},\qquad Q^{\ast}=\{y\in\R^n: y\ge 0,\ M^{+}y\le\one\}.
+\]
+A point $x\in P$ has label $i\le m$ if $x_i=0$ and label $m+j$ if $((M^{-})\T x)_j=1$. A point $y\in Q^{\ast}$
+has label $m+j$ if $y_j=0$ and label $i\le m$ if $(M^{+}y)_i=1$. A pair $(x,y)\in P\times Q^{\ast}$ is
+\emph{completely labelled} if every label is a label of $x$ or of $y$, and \emph{$k$-almost completely
+labelled} if this holds for every label other than $k$. The completely labelled pairs are $(0,0)$, called
+the artificial equilibrium, and the pairs whose normalisations $(\bar x,\bar y)$, where $\bar x=x/\one\T x$
+and $\bar y=y/\one\T y$, are Nash equilibria \cite{vS02}.
+
+The LH algorithm with missing label $k$ starts at $(0,0)$ and leaves it along the unique edge on which
+label $k$ is given up. In a nondegenerate game the $k$-almost completely labelled pairs form a set of vertex
+pairs and edges in which the path continues uniquely: at each step one of the two points moves along an edge
+of its polytope while the other stays, until a completely labelled pair is reached. Each such step is one
+pivot. In a degenerate game the algorithm is run on almost complementary bases with a lexicographic
+minimum-ratio rule; consecutive basic solutions then are equal or joined by an edge as before. All versions
+share the following properties, and these are all we use.
+
+\begin{definition}\label{def:seq}
+A \emph{Lemke--Howson pivot sequence with missing label $k$} is a finite sequence of points
+$z^0,z^1,\dots,z^L$ of $P\times Q^{\ast}$, starting at $z^0=(0,0)$, with two properties. (i) For each $t$,
+every point of the segment $[z^{t-1},z^t]$ is $k$-almost completely labelled, and on that segment $x$ is
+constant or $y$ is constant. (ii) The last point $z^L$ is completely labelled and is not $(0,0)$. The number
+of pivots of the sequence is $L$.
+\end{definition}
+
+\begin{remark}[The algorithm produces such a sequence]\label{rem:alg}
+For nondegenerate games this is the description of the LH path in \cite{vS02,SvS}, with $L$ the number of
+edges. For the lexicographic version on a degenerate game: (1) in an almost complementary basis, for every
+label other than $k$ one of the two variables with that label is nonbasic, hence zero, so the basic solution
+has that label; (2) during a pivot the nonbasic variables other than the entering one stay zero, and the
+label of the entering variable is held by the variable that has just left the basis of the other tableau, so
+every point of the segment is $k$-almost completely labelled; (3) a pivot is made in one tableau, so $x$ or
+$y$ is constant, and a degenerate pivot gives a segment of length zero, which the definition allows and
+counts; (4) the final pair is not $(0,0)$, because with positive matrices the vertex $0$ of $P$ and of
+$Q^{\ast}$ is nondegenerate, so its only basis is the initial one, and a lexicographic path does not return
+to the pair of bases it started from. Definition~\ref{def:seq} also allows sequences that no implementation
+produces (sequences that go back and forth, that pass through an equilibrium and continue, or that cut
+across a face in a degenerate game). A lower bound for all of them is in particular a lower bound for the
+algorithm. The count is in the polytope formulation from the artificial start; formulations that start at a
+pair of pure strategies differ by a bounded number of steps.
+\end{remark}
+
+\begin{remark}[Shifts]\label{rem:shift}
+The constants $\gamma,\gamma'$ do not matter. Replacing $\gamma$ by another admissible constant maps
+$Q^{\ast}$ to a projectively equivalent polytope with the same labels on corresponding faces, and likewise
+for $\gamma'$ and $P$ \cite{vS02}; the sequence of label sets visited is unchanged. In the proofs below only
+the normalised pair and the original matrix $M$ appear. Zero-sum always refers to $(M,-M)$ itself; the
+positive matrices are a device of the pivoting method.
+\end{remark}
+
+\section{The tool: Lemke--Howson on a zero-sum game and a parametric linear program}
+
+For a row label $k$ and $\lambda\ge 0$ let $M^{\lambda}=M+\lambda\, e_k\one\T$ (row $k$ receives the bonus
+$\lambda$ in every column) and
+\[
+V_k(\lambda)=\max_{x\in\Delta_m}\ \min_{1\le j\le n}\ \bigl[(x\T M)_j+\lambda x_k\bigr],
+\]
+the value of the zero-sum game $M^{\lambda}$. Equivalently,
+\[
+V_k(\lambda)=\max\{\,v+\lambda x_k:\ (x,v)\in D\,\},\qquad D=\{(x,v): x\in\Delta_m,\ v\le (x\T M)_j\ \text{for all } j\},
+\]
+a linear program on the fixed polyhedron $D$ whose objective depends on the parameter $\lambda$: the
+parametric-objective programming of Gass and Saaty \cite{GassSaaty}, whose optimal vertices form a
+shadow-vertex path between the objectives $x_k$ and $v$. As a maximum of finitely many affine functions of
+$\lambda$ with slopes $x_k\in[0,1]$ (one for each vertex of $D$), $V_k$ is convex, piecewise linear
+and nondecreasing, with slopes in $[0,1]$. Let $\ell_k$ be its number of linear pieces on $[0,\infty)$. For a
+column label $m+j$ and $\mu\ge 0$ let
+$W_j(\mu)=\min_{y\in\Delta_n}\max_i\,[(My)_i-\mu y_j]$, the value of the game in which column $j$ receives
+the subsidy $\mu$; it is concave and piecewise linear, with $\ell'_j$ pieces on $[0,\infty)$.
+
+\begin{theorem}\label{thm:param}
+Every Lemke--Howson pivot sequence with missing row label $k$ has at least $\ell_k-2$ pivots, and every such
+sequence with missing column label $m+j$ has at least $\ell'_j-2$ pivots.
+\end{theorem}
+
+\begin{lemma}\label{lem:saddle}
+Let $(x,y)\in P\times Q^{\ast}$ be $k$-almost completely labelled, $k\le m$, with $x\ne 0$ and $y\ne 0$, and
+let $\bar x,\bar y$ be the normalised points. Put $\lambda=\max_i (M\bar y)_i-(M\bar y)_k\ \ge 0$. Then
+$(\bar x,\bar y)$ is a saddle point of $M^{\lambda}$. Consequently $\bar x$ attains $V_k(\lambda)$ and
+$\bar x_k$ is a subgradient of $V_k$ at $\lambda$.
+\end{lemma}
+\begin{proof}
+If $i\ne k$ and $x_i>0$, then $i$ is a label of $y$, so $(M^{+}y)_i=1\ge (M^{+}y)_{i'}$ for all $i'$, that
+is, row $i$ maximises $(M\bar y)_{i}$. If $y_j>0$ then $m+j$ is a label of $x$, so column $j$ maximises
+$((M^{-})\T\bar x)_j$, that is, minimises $(\bar x\T M)_j$. In $M^{\lambda}$ the payoff of row $k$ against
+$\bar y$ is $(M\bar y)_k+\lambda=\max_i (M\bar y)_i$ and the other rows are unchanged, so every row in the
+support of $\bar x$ is a best reply to $\bar y$. Every column payoff against $\bar x$ changes by the same
+amount $\lambda\bar x_k$, so every column in the support of $\bar y$ is still a best reply. Hence
+$(\bar x,\bar y)$ is a saddle point. Then for every $\lambda'\ge 0$,
+$V_k(\lambda')\ge \min_j[(\bar x\T M)_j+\lambda'\bar x_k]=V_k(\lambda)+(\lambda'-\lambda)\bar x_k$.
+\end{proof}
+
+\begin{lemma}\label{lem:pieces}
+Let $V$ be convex and piecewise linear on $[0,\infty)$. (a) At an interior point of a piece the only
+subgradient is the slope of that piece, and different pieces have different slopes. (b) If a number $w$ is a
+subgradient of $V$ at every point of an interval, then $V$ is linear with slope $w$ on that interval.
+\end{lemma}
+\begin{proof}
+(a) is standard. (b) For two points $\mu_1,\mu_2$ of the interval the two subgradient inequalities give
+$V(\mu_2)-V(\mu_1)=w(\mu_2-\mu_1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:param}]
+Let $k\le m$ and let $z^0,\dots,z^L$ be a pivot sequence, $z^t=(x^t,y^t)$. We first locate where the sequence
+leaves the artificial start for good. A point $y\in Q^{\ast}$ with $y=0$ has no row label, since $M^{+}y=0$.
+So a $k$-almost completely labelled pair $(x,0)$ has $x_i=0$ for all $i\ne k$. A point $x=0$ has no column
+label, so a $k$-almost completely labelled pair $(0,y)$ has $y=0$. Let $t_0$ be the last index with
+$y^{t_0}=0$; $t_0<L$ because a completely labelled pair $(x,0)$ has $x=0$. On the next segment $y$ is not
+constant, so $x$ is: $x=x^{t_0}=\gamma_0 e_k$, and $\gamma_0>0$ because $(0,y)$ with $y\ne0$ is not allowed.
+No point of the path after $z^{t_0}$ has $y=0$: the later vertices have $y\ne0$ by the choice of $t_0$, and a
+point inside a segment is a convex combination of two nonnegative vectors that are not both zero. No point
+of the path from $z^{t_0}$ on has $x=0$, since that would force $y=0$. So the normalised pair
+$(\bar x,\bar y)$ is defined and continuous along the polygonal path from $z^{t_0}$ to $z^L$, with the
+convention that at $z^{t_0}$ itself $\bar y$ is the constant direction of the segment that leaves it. Write
+$\lambda(z)$ for the number of Lemma~\ref{lem:saddle} and $g(z)=\bar x_k$. On a segment where $y$ is
+constant, $\lambda$ is constant; on a segment where $x$ is constant, $g$ is constant.
+
+Start: on the segment after $z^{t_0}$ we have $g=1$. By Lemma~\ref{lem:saddle}, applied at the points of
+this segment other than $z^{t_0}$ (where $y\ne0$), $1$ is a subgradient of $V_k$ at their common value of
+$\lambda$, which by our convention is $\lambda(z^{t_0})$; since all slopes are at most $1$, $V_k$ has slope
+$1$ on $[\lambda(z^{t_0}),\infty)$, so $\lambda(z^{t_0})$ lies in the closure of the last piece. End: $z^L$
+has label $k$, so $x^L_k=0$ or $(M^{+}y^L)_k=1$. In the second case $\lambda(z^L)=0$. In the first case $0$ is
+a subgradient at $\lambda(z^L)$, so $V_k$ is constant on $[0,\lambda(z^L)]$. Either way $\lambda(z^L)$ lies
+in the closure of the first piece.
+
+If $\ell_k\ge 3$, let $I_2,\dots,I_{\ell_k-1}$ be the interiors of the intermediate pieces. Since $\lambda$
+is continuous along the path, for each $r$ some point of the path has $\lambda\in I_r$; let $\sigma_r$ be a
+segment containing such a point. If $y$ is constant on $\sigma_r$, then $\lambda$ takes one value on it. If
+$x$ is constant on $\sigma_r$, then $g$ is constant on it, and by Lemma~\ref{lem:pieces}(a) it equals the
+slope of piece $r$. In both cases $\sigma_r$ contains no point with $\lambda\in I_{r'}$ for $r'\ne r$. So the
+$\sigma_r$ are $\ell_k-2$ different segments, and $L\ge\ell_k-2$.
+
+For a column label, exchange the players: the game is then given by $-M\T$, the label becomes a row label,
+and its value function is $-W_j$.
+\end{proof}
+
+\begin{remark}
+The proof uses nothing about ties or nondegeneracy: it applies to every sequence in the sense of
+Definition~\ref{def:seq}. In nondegenerate examples we observe more: the weight of the dropped strategy never
+increases along the path, and the number of pivots is about $2\ell_k$. We do not prove this.
+\end{remark}
+
+\section{The doubling}\label{sec:doubling}
+
+Let $G\in\R^{r\times c}$, $b\in\R^c$, $B$, $C>3B$, $\sigma=-b-C\one$ and $Q=Q(G,b,C)$ be as in the
+introduction. A row of the first block of $Q$ is a row of $G$ on the first $c$ columns and the constant row
+$\sigma\T$ on the last $c$ columns; a row of the second block is the reverse. Exchanging the two blocks of
+rows and, simultaneously, the two blocks of columns maps $Q$ to itself. Points of $\Delta_{2r}$ and
+$\Delta_{2c}$ are written by blocks.
+
+Write $\phi(y)=\max_i(Gy)_i$, so that $\val(t)=\min_{y\in\Delta_c}[\phi(y)-t\,b\T y]$, a concave piecewise
+linear function. Let $J_1,\dots,J_\ell$ be its pieces on $[2,\infty)$, in increasing order: the maximal
+intervals of linearity of $\val$, intersected with $[2,\infty)$, where an intersection that is empty or
+reduced to the point $2$ is discarded. So each $J_\rho$ has nonempty interior, and $\ell$ is the number
+meant in Theorem~\ref{thm:main}. On $J_\rho$ write
+$\val(t)=a_\rho-t\beta_\rho$.
+
+\begin{lemma}\label{lem:par}
+(a) For each $\rho$ there is $y_\rho\in\Delta_c$ that is optimal for the column player in $G-t\one b\T$ for
+every $t\in J_\rho$, with $\phi(y_\rho)=a_\rho$ and $b\T y_\rho=\beta_\rho$.
+(b) If $t\in J_\rho$ and $u$ is an optimal row strategy of $G-t\one b\T$, then the support of $u$ consists of
+rows $i$ with $(Gy_\rho)_i=a_\rho$, and $(u\T G)_j-tb_j\ge\val(t)$ for all $j$, with equality on the support
+of $y_\rho$.
+(c) The numbers $\lambda_\rho=a_\rho+\beta_\rho+C$ satisfy $0<C-B\le\lambda_1<\lambda_2<\dots<\lambda_\ell$.
+\end{lemma}
+\begin{proof}
+(a) Take $t_0$ in the interior of $J_\rho$ and $y_\rho$ optimal at $t_0$. The line
+$t\mapsto\phi(y_\rho)-t\,b\T y_\rho$ lies above the concave function $\val$ and touches it at $t_0$, where
+$\val$ is differentiable; so it is the line $a_\rho-t\beta_\rho$, and $y_\rho$ attains $\val(t)$ for all
+$t\in J_\rho$. (b) An optimal row strategy and an optimal column strategy of a matrix game form a saddle
+point. (c) $|a_\rho|\le\max|G_{ij}|$ and $|\beta_\rho|\le\max|b_j|$ give $\lambda_\rho\ge C-B$. For
+$\rho<\rho'$ the lines $L_\rho(t)=a_\rho-t\beta_\rho$ and $L_{\rho'}$ have different slopes, $L_\rho\le
+L_{\rho'}$ on $J_\rho$ and $L_{\rho'}\le L_\rho$ on $J_{\rho'}$; so they cross at a point $t^*$ between the
+two pieces, in particular $t^*\ge 2$, and $L_\rho(t)<L_{\rho'}(t)$ for $t<t^*$. At $t=-1$ this reads
+$a_\rho+\beta_\rho<a_{\rho'}+\beta_{\rho'}$.
+\end{proof}
+
+For $t\in J_\rho$ let $u_t$ be an optimal row strategy of $G-t\one b\T$ and $s=t/(1+t)$, so that
+$s\in[2/3,1)$ and $(1-s)t=s$.
+
+\begin{lemma}[Columns of the first block are unattractive]\label{lem:star}
+Let $i_0$ be a row of the first block, $t\in J_\rho$ and $x=s\,e_{i_0}+(1-s)(0,u_t)$. Against $x$, column
+$c'$ of the second block pays $-sC+(1-s)[(u_t\T G)_{c'}-tb_{c'}]$, which is at least $-sC+(1-s)\val(t)$ with
+equality on the support of $y_\rho$; and every column $c'$ of the first block pays strictly more than
+$-sC+(1-s)\val(t)$.
+\end{lemma}
+\begin{proof}
+Column $c'$ of the second block pays $s\sigma_{c'}+(1-s)(u_t\T G)_{c'}=-sC-sb_{c'}+(1-s)(u_t\T G)_{c'}$, and
+$s=(1-s)t$; then use Lemma~\ref{lem:par}(b). Column $c'$ of the first block pays
+$sG_{i_0c'}-(1-s)(b_{c'}+C)$. The difference to $-sC+(1-s)\val(t)$ is
+\[
+(2s-1)C+sG_{i_0c'}-(1-s)b_{c'}-(1-s)\val(t)\ \ge\ \tfrac13C-B>0,
+\]
+because $|\val(t)|\le\max|G_{ij}|+t\max|b_j|$ and $(1-s)t=s$ give
+$s|G_{i_0c'}|+(1-s)|b_{c'}|+(1-s)|\val(t)|\le\max|G_{ij}|+\max|b_j|=B$.
+\end{proof}
+
+\begin{lemma}[Row labels]\label{lem:rows}
+Let $i_0$ be a row of the first block. For every $\rho$ and every $t\in J_\rho$, the pair
+$x=s\,e_{i_0}+(1-s)(0,u_t)$, $y=(0,y_\rho)$ is a saddle point of $Q+\lambda_\rho e_{i_0}\one\T$. Consequently
+each $\lambda_\rho$ is a breakpoint of $V_{i_0}$, and $V_{i_0}$ has at least $\ell+1$ linear pieces.
+\end{lemma}
+\begin{proof}
+Against $y$, every row of the first block receives $\sigma\T y_\rho=-\beta_\rho-C$, and row $i$ of the second
+block receives $(Gy_\rho)_i\le a_\rho$, with equality on the support of $u_t$ by Lemma~\ref{lem:par}(b). With
+the bonus, row $i_0$ receives $-\beta_\rho-C+\lambda_\rho=a_\rho$; the other rows of the first block receive
+$-\beta_\rho-C=a_\rho-\lambda_\rho<a_\rho$. So every row in the support of $x$ is a best reply to $y$. Against $x$, the bonus adds the same amount to every column, and by Lemma~\ref{lem:star}
+every column in the support of $y$ is a best reply. So $(x,y)$ is a saddle point, and $x_{i_0}=s=t/(1+t)$ is
+a subgradient of $V_{i_0}$ at $\lambda_\rho$. As $t$ runs through $J_\rho$ this gives infinitely many
+subgradients at the one point $\lambda_\rho$, so by Lemma~\ref{lem:pieces}(a) $\lambda_\rho$ is not interior
+to a piece. By Lemma~\ref{lem:par}(c) these are $\ell$ distinct breakpoints in $(0,\infty)$.
+\end{proof}
+
+\begin{lemma}[Column labels]\label{lem:cols}
+Let $j_0$ be a column of the first block, let $i_0$ be a row with $G_{i_0j_0}=\max_iG_{ij_0}=:d$, taken in the
+first block, and for each $\rho$ let $w_\rho=\lambda_\rho/(\lambda_\rho+d+b_{j_0}+C)\in(0,1)$. For $t\in J_\rho$
+let $x=s\,e_{i_0}+(1-s)(0,u_t)$, $y=w_\rho e_{j_0}+(1-w_\rho)(0,y_\rho)$ and
+\[
+\mu(t)=sd+(2s-1)C-(1-s)\bigl(b_{j_0}+\val(t)\bigr).
+\]
+Then $\mu(t)>0$, the pair $(x,y)$ is a saddle point of $Q-\mu(t)\one e_{j_0}\T$, and $\mu$ is strictly
+increasing on $J_\rho$. Consequently $-W_{j_0}$ is linear with slope $w_\rho$ on the interval $\mu(J_\rho)$,
+the $w_\rho$ are pairwise distinct, and $-W_{j_0}$ has at least $\ell$ linear pieces.
+\end{lemma}
+\begin{proof}
+$d+b_{j_0}+C\ge C-B>0$ and $\lambda_\rho>0$, so $0<w_\rho<1$. Against $x$: by Lemma~\ref{lem:star} the columns
+of the second block pay at least $-sC+(1-s)\val(t)$, with equality on the support of $y_\rho$, and the
+columns of the first block pay strictly more. With the subsidy, column $j_0$ pays
+$sd-(1-s)(b_{j_0}+C)-\mu(t)=-sC+(1-s)\val(t)$, the minimum; and $\mu(t)>0$ is the strict inequality of
+Lemma~\ref{lem:star} for $c'=j_0$. So every column in the support of $y$ is a best reply to $x$. Against $y$:
+row $i$ of the first block receives $w_\rho(G_{ij_0}-\mu(t))-(1-w_\rho)(\beta_\rho+C)$, which is largest for
+$i=i_0$; row $i$ of the second block receives $w_\rho(\sigma_{j_0}-\mu(t))+(1-w_\rho)(Gy_\rho)_i$, which is
+largest, with $(Gy_\rho)_i=a_\rho$, on the support of $u_t$. The two maxima are equal if and only if
+$w_\rho(d+b_{j_0}+C)=(1-w_\rho)(a_\rho+\beta_\rho+C)$, which is the definition of $w_\rho$. So every row in
+the support of $x$ is a best reply to $y$, and $(x,y)$ is a saddle point. Hence $y$ attains
+$W_{j_0}(\mu(t))$, and for every $\mu'$,
+$W_{j_0}(\mu')\le\max_i[(Qy)_i-\mu'w_\rho]=W_{j_0}(\mu(t))-(\mu'-\mu(t))w_\rho$: the number $w_\rho$ is a
+subgradient of the convex function $-W_{j_0}$ at $\mu(t)$.
+
+On $J_\rho$ we have $(1-s)=1/(1+t)$ and $\val(t)=a_\rho-t\beta_\rho$, so
+\[
+\mu(t)=\frac{t\,(d+C+\beta_\rho)-(C+b_{j_0}+a_\rho)}{1+t},\qquad
+\mu'(t)=\frac{2C+d+\beta_\rho+b_{j_0}+a_\rho}{(1+t)^2}\ \ge\ \frac{2C-2B}{(1+t)^2}>0 .
+\]
+So $\mu(J_\rho)$ is an interval with nonempty interior, and Lemma~\ref{lem:pieces}(b) applies. Finally
+$w_\rho/(1-w_\rho)=\lambda_\rho/(d+b_{j_0}+C)$ is strictly increasing in $\lambda_\rho$, and the
+$\lambda_\rho$ are distinct.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For a row of the first block, Lemma~\ref{lem:rows} gives $\ell_{i_0}\ge\ell+1$ and Theorem~\ref{thm:param}
+gives at least $\ell-1$ pivots. For a column of the first block, Lemma~\ref{lem:cols} gives at least $\ell$
+pieces of $W_{j_0}$ and Theorem~\ref{thm:param} gives at least $\ell-2$ pivots. For the labels of the second
+block, apply the block exchange: it is an automorphism of the game and maps the value functions of a label
+to those of its image, so the piece counts are the same.
+\end{proof}
+
+\begin{remark}[What the construction does]
+Because of the large negative entries $\sigma$, a row player who puts weight $s$ on a pinned row $i_0$ of
+one block faces, on the other block, the game $G-t\one b\T$ with $t=s/(1-s)$. As the bonus on $i_0$ shrinks,
+the LH path sweeps the parameter $t$ and has to pass all pieces of $\val$. Pinning a column $j_0$ pins its
+best row as well, with the same effect. The second block is what makes this available for every label:
+whichever row or column is pinned, the other block contains a full copy of $G$. The hypotheses are $C>3B$
+and the restriction to $t\ge2$ (so that $s\ge 2/3$); no assumption on ties or on nondegeneracy is made.
+\end{remark}
+
+\section{An explicit family}\label{sec:family}
+
+Fix $p=3$ (any integer $p\ge 3$ works in what follows). Let $A=(a_{ij})$ be the $n\times n$ matrix of
+\cite{AGMSvS},
+\[
+a_{ij}=2p^{\,i+j}\ (j>i),\qquad a_{ii}=p^{\,2i},\qquad a_{ij}=0\ (j<i),
+\]
+and let $a_i=p^{\,i}$, $b_j=2p^{\,j}$. Then $A+A\T=ab\T$, and this matrix is symmetric. We take $G=A$ and this
+$b$ in Theorem~\ref{thm:main}.
+
+The matrix is Murty's: with $\tilde M(n)$ the lower triangular matrix with ones on the diagonal and twos below
+it \cite[p.~214]{Murty} and $D=\mathrm{diag}(p,\dots,p^{\,n})$ we have $A=D\,\tilde M(n)\T D$, and
+$A+A\T=ab\T$ is his remark that $\tilde M(n)+\tilde M(n)\T$ is the matrix of twos \cite[p.~300]{MurtyBook}.
+The next lemma is his theorem on the parametric program of $\tilde M(n)$ \cite{Murty} in game form (see
+Section~\ref{sec:related} for the dictionary); the existence part is in \cite{AGMSvS}. We include a proof for
+completeness and claim no novelty for it.
+
+\begin{lemma}[Murty; Adsul et al.]\label{lem:a}
+For every nonempty $S\subseteq\{1,\dots,n\}$ there are $u_S\in\Delta_n$ with support $S$ and $\alpha_S>0$
+such that $(Au_S)_i=\alpha_S$ for $i\in S$ and $(Au_S)_i<\alpha_S$ for $i\notin S$. For every $u\in\R^n$ and
+$t=a\T u$ we have $(u\T A)_c=t\,b_c-(Au)_c$ for all $c$. Put $t_S=a\T u_S\in[p,p^{\,n}]$. Then $(u_S,u_S)$ is a
+saddle point of $A-t_S\one b\T$, and $u_S$ is the only optimal strategy of the column player in that game.
+\end{lemma}
+\begin{proof}
+The first two statements are in the proof of Theorem~21 of \cite{AGMSvS}; we include the argument. Write
+$z_i=p^{\,i}u_i$. Then $(Au)_i=p^{\,i}\bigl(z_i+2\sum_{j>i}z_j\bigr)$. For $i\in S$ let
+$T_i=\sum_{j\in S,\,j\ge i}z_j$ and let $i^{+}$ be the next element of $S$ after $i$ (with $T_{i^+}=0$ if there
+is none). The equations $(Au)_i=\alpha$, $i\in S$, with $u$ supported on $S$, read $T_i+T_{i^{+}}=\alpha
+p^{-i}$. So $T_i=\alpha(p^{-i}-p^{-i^{+}}+p^{-i^{++}}-\cdots)$, an alternating sum of decreasing terms, and
+$0<T_i\le\alpha p^{-i}$. Hence $z_i=T_i-T_{i^{+}}=\alpha p^{-i}-2T_{i^{+}}\ge\alpha p^{-i}(1-2/p)>0$. For
+$i\notin S$, $(Au)_i=2p^{\,i}T_{i'}\le 2\alpha/p<\alpha$, where $i'$ is the next element of $S$ after $i$ (and
+$(Au)_i=0$ if there is none). Choosing $\alpha$ so that $\sum u_i=1$ gives $u_S$ and $\alpha_S$.
+The identity follows from $A=ab\T-A\T$ and the symmetry of $ab\T$: $(u\T A)_c=\sum_i u_i(a_ib_c-a_{ci})$.
+
+Saddle point. In $A-t_S\one b\T$ the rows that are best replies to $u_S$ are exactly those in $S$, and the
+column payoffs against $u_S$ are $(u_S\T A)_c-t_Sb_c=-(Au_S)_c$, minimal exactly on $S$.
+
+Uniqueness. Let $y$ be optimal for the column player. Then $(u_S,y)$ is a saddle point. So the support of $y$
+consists of best replies to $u_S$, hence lies in $S$; and every row of $S$ is a best reply to $y$, so
+$(Ay)_i$ takes one value $\kappa$ for all $i\in S$. Thus $A_{SS}\,y_S=\kappa\one$, where $A_{SS}$ is upper
+triangular with positive diagonal, hence nonsingular. The same holds for $u_S$ with $\alpha_S$ in place of
+$\kappa$. So $y_S$ is a multiple of $(u_S)_S$, and both sum to one: $y=u_S$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:family}]
+We show that $\val$ for $(A,b)$ has at least $2^n-1$ pieces on $[2,\infty)$. Each $t_S$ lies in
+$[p,p^{\,n}]\subset(2,\infty)$. The function $\val$ is the minimum of finitely many lines $t\mapsto\phi(y)-t\,b\T y$, one for each
+vertex of the column player's polyhedron $\{(y,z):y\in\Delta_n,\ z\ge(Ay)_i \text{ for all } i\}$, and a line
+attains the minimum at $t$ exactly when its vertex is optimal at $t$. By Lemma~\ref{lem:a} the only optimal
+strategy at $t_S$ is $u_S$, so only the line of $u_S$ is active at $t_S$; hence $\val$ coincides with that
+line near $t_S$, and $t_S$ is interior to a piece. If $t_S$ and $t_{S'}$ lay in the same piece, then, as in the proof of Lemma~\ref{lem:par}(a), $u_S$
+would be optimal at every point of that piece, in particular at $t_{S'}$, where the only optimal strategy is
+$u_{S'}$; so $S=S'$. Hence the $2^n-1$ parameters $t_S$ lie in distinct pieces and $\ell\ge 2^n-1$. Now
+$B=\max a_{ij}+\max b_j=p^{\,2n}+2p^{\,n}$ and $C=16p^{\,2n+2}>3B$, so Theorem~\ref{thm:main} applies and gives
+at least $\ell-2\ge 2^n-3$ pivots from every label. The entries of $Q_n$ are integers with
+$|\,\cdot\,|\le C+b_n<17\cdot 3^{\,2n+2}$.
+\end{proof}
+
+\section{The four points a referee should check}
+
+\emph{Is this the standard algorithm?} Yes. Definition~\ref{def:seq} is satisfied by the LH algorithm on the
+best-response polytopes as in \cite{vS02,SvS}: a missing label $k$, the artificial start, alternate pivots
+in the two polytopes (Remark~\ref{rem:alg}). It is not a path of Lemke's algorithm for a general covering
+vector. By Theorem~\ref{thm:param} the path follows a linear program with a parametric objective, so the
+mechanism is that of the classical exponential examples of Murty and Goldfarb. What is shown here is that
+such programs occur in game form, with a coordinate direction as the parameter, for all coordinates of both
+players at once.
+
+\emph{Every starting label?} Yes: rows of block 1 by Lemma~\ref{lem:rows}, columns of block 1 by
+Lemma~\ref{lem:cols}, block 2 by an automorphism. The automorphism is applied to the functions $V_k$, $W_j$,
+not to paths, so no assumption on tie-breaking is hidden in it.
+
+\emph{Measured against what?} In Theorem~\ref{thm:main}: against the number of pieces of $\val$ on
+$[2,\infty)$ for the given pair $(G,b)$; the doubled game has twice the size of $G$ and entries bounded by
+$C+B$. In Corollary~\ref{cor:family}: the game is $N\times N$ with $N=2n$, the bound is $2^{N/2}-3$, and the
+entries have $O(N)$ bits but are exponentially large.
+
+\emph{Ties, degeneracy, shifts.} Both results hold for every pivot sequence, so they do not depend on
+nondegeneracy or on the tie rule. We do not claim that $Q_n$ is nondegenerate for all $n$: this has been
+verified, by exact enumeration of all vertices of the two polytopes, only for $n\le 5$, and no tie occurred
+on any computed path for $n\le 9$. The games are exactly zero-sum, and by Remark~\ref{rem:shift} the positive
+shifts used by the pivoting method do not change the paths.
+
+\section{Computations}\label{sec:comp}
+
+Table~\ref{tab} gives the exact numbers of pivots on $Q_n$ for all $4n$ labels. They were computed by three
+programs written independently of one another (Section~\ref{sec:ai}), all in exact rational or integer
+arithmetic, and agree entry by entry: the first program for $n\le 6$, a second one (fraction-free integer
+pivoting) for $n\le 9$, and a third (Python \texttt{Fraction}s, tableau pivoting with the lexicographic ratio
+test) for $n\le 9$. So the lines $n\le 6$ of the table rest on three programs and the lines $n=7,8,9$ on two.
+All three are in the verification package (its folders \texttt{program\_A\_original},
+\texttt{program\_B\_second\_reader} and \texttt{program\_C\_third}). The third program asserts at every pivot that both points are
+feasible and that all labels except $k$ are present, and at the end that the normalised pair is an
+equilibrium of $Q_n$ itself. For $n\le 4$ it also computes the lengths without any pivoting, by enumerating
+all vertices of the two polytopes and walking the graph of $k$-almost completely labelled vertex pairs; the
+results are the same.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & size & proved bound $2^{n}-3$ & shortest path & longest path & ties\\
+\midrule
+1 & $2\times2$ & -- & 4 & 4 & 0\\
+2 & $4\times4$ & 1 & 8 & 11 & 0\\
+3 & $6\times6$ & 5 & 16 & 23 & 0\\
+4 & $8\times8$ & 13 & 32 & 47 & 0\\
+5 & $10\times10$ & 29 & 64 & 95 & 0\\
+6 & $12\times12$ & 61 & 128 & 191 & 0\\
+7 & $14\times14$ & 125 & 256 & 383 & 0\\
+8 & $16\times16$ & 253 & 512 & 767 & 0\\
+9 & $18\times18$ & 509 & 1024 & 1535 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Lemke--Howson path lengths on $Q_n$ over all $4n$ missing labels (exact arithmetic).}\label{tab}
+\end{table}
+
+In every computed case the length depends on the label as follows: the $i$-th row of either block gives
+$2^{\,n+1}$ for $i=1$ and $2^{\,n+1}+2^{\,i}-3$ for $i\ge2$; the $j$-th column gives $2^{\,n+1}$ for $j=1$ and
+$2^{\,n+1}+2^{\,j}-1$ for $j\ge2$. This is an observation. The proved bound is smaller than the observed
+minimum by a factor of about $2$.
+
+Further exact checks, on finite ranges only; they illustrate the theorems and are not part of the proofs.
+(1) The saddle points used for $Q_n$ at the parameters $t_S$ (the existence and best-reply statements of
+Lemma~\ref{lem:a}, not its uniqueness statement, and the pairs of Lemmas~\ref{lem:rows} and~\ref{lem:cols})
+were verified for all $S$ and all labels for $n\le 6$, with $p=3$ and $p=4$, by a program that computes
+$u_S$ by linear algebra. It was run with $C=16p^{\,2n+2}$ and also with $C=p^{\,n}+1$; the second value is
+below the bound $3B$ of Theorem~\ref{thm:main}, so that run shows only that for this family the saddle
+points persist for smaller $C$.
+(2) The inequality of Theorem~\ref{thm:param} was tested on $800$ random games of size up to $4\times4$ with
+small integer entries, degenerate ones included: no violation. (The command of the verification package,
+with its fixed seed, gives $4770$ paths, $2376$ of them with ties.)
+(3) Theorem~\ref{thm:main} was tested on $438$ instances from four families other than $(A,b)$:
+random integer matrices of sizes $2\times2$ to $4\times4$, two families built from polygons, and the matrix
+$A$ with random integer noise added (not triangular, not of rank one). For each instance the number $\ell$,
+the numbers of pieces of all $V_k$ and $W_j$ (for the smaller instances) and the LH path lengths from all
+labels were computed exactly: no instance violates the bounds of Theorem~\ref{thm:main}.
+(4) For $(A,b)$ the computed number of pieces of $\val$ on $[2,\infty)$ is exactly $2^n-1$ for $n\le 6$, and
+for $n\le 3$ the value functions of $Q_n$ have $2$; $4$ to $6$; $8$ to $12$ pieces, each path length being
+twice the number of pieces or one less.
+(5) Murty's own example in game form. The dual of Murty's parametric program \cite{Murty} is a
+parametric-cost program on a fixed polytope. Written as a parametrised zero-sum game over a simplex that
+contains this polytope (one facet on a level set of the auxiliary objective, the constraints as exact
+penalties), it gives a $(2n+1)\times(n+1)$ game $G$. For $n=2,3,4,5$: the LH path on $G$ with the apex label
+missing has $12$, $22$, $40$, $74$ pivots (the value function of that label has $6$, $10$, $18$, $34$
+pieces); the number $\ell$ of Theorem~\ref{thm:main} is $5$, $9$, $17$, $33$; and on the doubled game the
+fewest pivots over all labels are $18$, $31$, $51$, $87$. So for this example the embedding of
+Section~\ref{sec:related} is a checked computation, and the doubling does not depend on the rank-1 games. The
+same program verifies Murty's theorems on his line and his $2^n$ intervals for $n\le6$, and the dictionary
+between his complementarity problem and Lemma~\ref{lem:a} for $p=3$, $n\le 6$.
+(6) Goldfarb's cube in game form. For the deformed cube described in Section~\ref{sec:related} (with
+$\varepsilon=1/3$, $\gamma=1/16$, $d=2,\dots,5$) the shadow has $2^d$ vertices and the parametric value
+$\max[x_d+tx_{d-1}]$ has $2^{d-1}$ pieces. Written as a parametrised game by the same embedding, it gives a
+$(2d+1)\times(d+1)$ game with $\ell=4,6,12,22$ (the penalty region adds pieces), and on the doubled game the
+fewest pivots over all labels are $14$, $23$, $39$, $64$. So this classical example, too, can be used in
+Theorem~\ref{thm:main}; the statement is for these sizes only.
+
+\section{Relation to earlier work, and what was not checked}\label{sec:related}
+
+\emph{Games.} Savani and von Stengel \cite{SvS04,SvS,SvS03} prove exponential LH paths from every label for
+games built from dual cyclic polytopes; these games are not zero-sum. Their conclusions state the zero-sum
+question in the form recalled in the introduction. Adsul et al.\ \cite{AGMSvS} prove that $(A,A\T)$ has rank
+$1$ and $2^n-1$ equilibria, and remark that their own enumeration path therefore has exponentially many
+segments; they add that Murty \cite{Murty} describes a parametrised linear program with a path of length
+$2^n$ and that the payoffs of their game were inspired by his example. They make no statement about the LH
+algorithm on rank-1 or zero-sum games. Theobald \cite{Theobald} gives a parametric simplex-type enumeration
+for rank-1 games. The homotopy reading of LH is used in \cite{GPS}.
+
+\emph{Murty.} The matrix $A$ is Murty's. With $\tilde M(n)$ the lower triangular matrix with ones on the
+diagonal and twos below it, introduced in \cite{Murty78} and used in \cite{Murty} and in Chapter~6 of
+\cite{MurtyBook}, we have $A=D\,\tilde M(n)\T D$ with $D=\mathrm{diag}(p,\dots,p^{\,n})$. Murty shows that the
+line $\tilde q(n)-\gamma e$, with $\tilde q(n)=(2^n,\dots,2)$ and $e$ the vector of ones, crosses the interior
+of every one of the $2^n$ complementary cones of $\tilde M(n)$ \cite[Theorem~6.1]{MurtyBook}, and deduces
+$2^n$ pivots for the parametric complementarity algorithm, $2^n$ for Lemke's complementary pivot method with
+the covering vector $e$, and $2^n-1$ for a principal pivoting method \cite[Theorems~6.2 to~6.4]{MurtyBook}.
+In \cite{Murty} he shows that the parametric program $\min cz$, $w-\tilde M(n)z=\tilde q(n)-\lambda e$,
+$w,z\ge0$, has exactly $2^n$ optimality intervals, with a unique optimal basis in the interior of each, and
+notes that by duality the same holds for parametric costs. Lemma~\ref{lem:a} is this result in game form:
+for $\xi=Dx$, a row strategy $x$ of $A-t\one b\T$ has support $S$ and best-reply columns exactly $S$ if and
+only if $\xi$ solves the complementarity problem of $\tilde M(n)$ with right-hand side $\alpha\pi-2te$
+strictly, with support $S$, where $\pi_i=p^{-i}$; Murty's line is the case of ratio $2$ in place of $p$. It is
+a variant and not a formal consequence of his printed theorems (his program has a fixed linear cost and no
+normalisation, and we found no change of variables between the two), but the matrix, the direction of the
+parameter, the conclusion, and, for $p=3$ and $n\le6$ where we checked it, even the order of the supports
+along the line are his. Murty's results concern one complementarity problem, one line and one covering
+vector; they contain no statement on games, on the LH algorithm, on unit covering vectors or on every
+starting label.
+
+\emph{Parametric linear programming; one long label is generic.} After Theorem~\ref{thm:param} this is the
+closest earlier work, and it is the part of the literature we have covered least. Murty \cite{Murty} and
+Goldfarb \cite{Goldfarb} gave exponential examples for parametric and shadow-vertex methods. Murty's we
+have read (see above). Goldfarb's papers were not available to us; we know his example through Amenta and
+Ziegler \cite{AZ}, who re-derive it as a deformed product. In their form it is the program ``maximise $x_d$''
+over the deformed cube $0\le x_1\le1$, $\varepsilon x_1\le x_2\le 1-\varepsilon x_1$,
+$\varepsilon(x_j-\gamma x_{j-1})\le x_{j+1}\le 1-\varepsilon(x_j-\gamma x_{j-1})$, with
+$0<4\gamma<\varepsilon<1/2$: a polytope of dimension $d$ with $2d$ facets whose projection to the last two
+coordinates has all $2^d$ vertices on its boundary \cite[Theorem~4.4, credited to Goldfarb]{AZ}, so that the
+shadow vertex rule visits every vertex for this one pair of objectives. They state that Murty \cite{Murty}
+was the first to give such examples, in the framework of linear complementarity problems, and call
+Goldfarb's essentially equivalent but more explicit \cite[Section~4.3]{AZ}. All their lower bounds,
+including their new polytopes with one large shadow, concern a single projection; according to our reading,
+the paper contains no statement on long paths for many objectives or starting vertices at once, and nothing
+on Lemke's method or on games. One
+exponentially long label
+on a zero-sum game should not be regarded as new: given a linear program with an exponentially long
+parametric-objective path, one can present the upper boundary of its polytope as a hypograph over a simplex
+one of whose facets is a level set of the auxiliary objective, replacing vertical walls by steep ones; the
+auxiliary objective then becomes a barycentric coordinate $x_k$, and Theorem~\ref{thm:param} gives a
+zero-sum game on which label $k$ has an exponentially long path. We have not written out this embedding in
+general; for Murty's own example it is carried out by exact computation in Section~\ref{sec:comp}, item~(5). A specialist may also regard Theorem~\ref{thm:param} itself as close to
+known: the LH algorithm and Lemke's algorithm are closely related (a unified view of the two is given in
+Chapter~4 of \cite{SavaniThesis}), and Lemke's algorithm applied to a linear program corresponds to the
+self-dual parametric simplex method (conclusions of \cite{SvS}). We did not find the statement for a
+missing label.
+
+\emph{Black's theorem.} Black \cite{Black} proves (his Theorem~1.1): for each $n$ there are an
+$n$-dimensional simple polytope with $3n$ facets, a vertex and an objective $c$ such that every shadow path
+from that vertex towards the optimum of $c$ has length at least $2^n$, whatever auxiliary objective is
+chosen. The comparison below rests on his Sections~1 to~3, which contain all statements and proofs on shadow
+rules; his Section~4 concerns steepest-edge rules. In his language, our results concern, for each row label $k$, the one
+parametric path on the polyhedron $D$ of Section~3 from the auxiliary objective $x_k$ to the objective $v$;
+this path starts at the pure strategy $e_k$. Column labels give the same on the polyhedron of the other
+player. Table~\ref{tab:black} compares the statements. Neither contains the other. His theorem controls the
+auxiliary objectives in the normal cone of one starting vertex. The auxiliary objectives of the row labels
+are the barycentric coordinates $x_1,\dots,x_m$; they sum to one, so their gradients sum to zero and cannot
+all lie in one pointed cone: at least one row label is outside. (A positive answer to his Open Problem~3.7,
+whether every shadow of some family of polytopes is exponential, would cover all row labels; it is open.) A
+column label is not a shadow path of the row player's polyhedron at all: the subsidy on column $j$ shifts
+one constraint of $D$. Conversely, our theorems control one auxiliary objective at each pure strategy and
+say nothing about other auxiliary objectives.
+
+\begin{table}[ht]
+\centering\small\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{tabular}{p{3.6cm}p{5.4cm}p{5.4cm}}
+\toprule
+ & Black \cite{Black}, Theorem 1.1 & Corollary~\ref{cor:family}\\
+\midrule
+polyhedron & dimension $n$, $3n$ facets, obtained by cutting a deformed cube; not explicit &
+ the two players' polyhedra for the explicit game $Q_n$: dimension $2n$, $4n$ facets each\\
+starting vertices covered & one & all $2n$ pure strategies of each player\\
+auxiliary objectives covered at a starting vertex & all & one, the coordinate of that pure strategy\\
+length & at least $2^n$ & at least $2^{n}-3$\\
+size of the numbers & not controlled (his remark after Theorem~3.3) & integers of $O(n)$ bits\\
+game form, LH algorithm & not considered & yes\\
+\bottomrule
+\end{tabular}
+\caption{The theorem of Black on shadow paths and the explicit family of this note.}\label{tab:black}
+\end{table}
+
+\emph{What was searched.} We did not find Theorem~\ref{thm:main} or Corollary~\ref{cor:family} in the
+literature. Three literature readings were made. In the reading made for this
+manuscript the following were obtained in full text and searched for the terms zero-sum, linear program,
+Murty, Goldfarb, parametric and rank, and the passages found were read: \cite{SvS} (in particular its
+conclusions), \cite{SvS03}, \cite{SvS04} in its technical report version, \cite{SavaniThesis} (Section~1.4
+and Chapter~4), \cite{vS02}, \cite{vS07}, \cite{vS21}, \cite{Theobald}, the passages of \cite{AGMSvS} (arXiv
+version~4) on Murty, and Sections~1 to~3 of \cite{Black}. In the earlier, second reading the following were
+read or searched in full text: \cite{SvS}, \cite{SavaniThesis}, \cite{AGMSvS} (arXiv version~4), \cite{GPS},
+and four further papers that contain nothing on the question (arXiv:1211.2405, arXiv:1501.02243,
+arXiv:2501.10884, arXiv:2312.11063). In a third reading, made to check the comparison with \cite{Black},
+that paper was read in all four sections from its HTML version. Finally \cite{Murty} was read in full, and
+Chapter~6 of \cite{MurtyBook}, which reproduces the results of \cite{Murty78}, was read in full in two
+independent readings, one of them from the page images because the text layer of our copy has lost the
+formulas; and the preprint of \cite{AZ} (32 pages) was read in full, from page images, in one reading. Not
+read by anyone involved: \cite{Murty78} itself, \cite{Goldfarb}, \cite{GassSaaty},
+\cite{BirgeGana} (cited in \cite{MurtyBook} for the variable dimension algorithm on the transposed matrix),
+the journal version of \cite{AGMSvS}, and any list of papers citing \cite{SvS}. The statement for every label
+would already be known if a classical paper contained a matrix game whose parametric paths are exponentially
+long in all unit directions of the two players, or a statement on Lemke's method with every unit covering
+vector on a matrix game. Murty's two texts contain neither: one line, one covering vector, no games.
+Goldfarb's papers we know only through \cite{AZ,SvS,Black}, whose descriptions speak of a single projection
+or a single path. Consequently the claim of
+novelty for the doubling rests on this: Murty's texts as read, the remark of Savani and von Stengel that the
+examples of Murty and Goldfarb do not give long LH paths from every label, and a bounded search. A search that finds nothing
+does not establish novelty; the statements may be known to specialists and unwritten.
+
+Open questions. (1) Zero-sum games with polynomially bounded integer entries. (2) Is $Q_n$ nondegenerate for
+all $n$, and are the path lengths exactly those of Section~\ref{sec:comp}? (3) Is the number of pivots on a
+nondegenerate zero-sum game always about twice the number of pieces? (4) Expected path length for a random
+starting label on other zero-sum families, and smoothed analysis; the present construction, like that of
+\cite{SvS}, uses payoffs of very different magnitudes.
+
+\section{How this work was carried out}\label{sec:ai}
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the
+author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
+decided which results to pursue, set the standards of verification, and required independent
+re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction
+the AI system was used to derive and check proofs, to write the programs, to run the computations and to
+draft the text. For ideation and for checks the author uses Anthropic's Claude models and his own tool,
+Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}. The
+author is responsible for the content and for any errors. The results have not yet been peer reviewed.
+
+Status of the claims. Theorem~\ref{thm:param} and the explicit family in its first form (with the bound
+$2^{\,n-1}-2$) were checked by three independent AI-assisted readings, step by step: a second derivation, an
+adversarial reading on the four points of Section~6, and a reading of the whole manuscript in the manner of
+a referee. The doubling theorem in its general form was found in that last reading and checked line by line
+in a further independent reading. Lemma~\ref{lem:a} is Murty's result adapted to game form; the proof given
+here (the uniqueness statement and its use in Corollary~\ref{cor:family} for the bound $2^n-3$) was written
+out in that further reading from a sketch and then read line by line once more; it has had two readings.
+The results were confirmed by exact computation on the ranges stated in Section~\ref{sec:comp}; the
+path-length table was computed by three programs written independently of one another, without shared code.
+The results are not machine-checked in a proof assistant. Novelty: not found in a bounded literature search
+(Section~\ref{sec:related} says what was searched and what was not).
+
+\begin{thebibliography}{99}
+\bibitem{AGMSvS} B. Adsul, J. Garg, R. Mehta, M. Sohoni and B. von Stengel, Fast algorithms for rank-1
+bimatrix games, \emph{Operations Research} 69 (2021); arXiv:1812.04611v4 (2019), Theorem~21.
+\bibitem{AZ} N. Amenta and G. M. Ziegler, Deformed products and maximal shadows of polytopes,
+preprint; published in \emph{Advances in Discrete and Computational Geometry}, Contemporary Mathematics 223,
+Amer.\ Math.\ Soc., 1999, 57--90. (We read the preprint; volume, year and pages are from a secondary list.)
+\bibitem{BirgeGana} J. R. Birge and A. Gana, paper in \emph{Math.\ Programming} 26 (1983) on the variable
+dimension algorithm and principal pivoting. (As cited in \cite{MurtyBook}; not read, title not checked.)
+\bibitem{Black} A. E. Black, Exponential lower bounds for many pivot rules for the simplex method,
+arXiv:2403.04886v2 (2024).
+\bibitem{GassSaaty} S. Gass and T. Saaty, The computational algorithm for the parametric objective function,
+\emph{Naval Res.\ Logist.\ Quart.} 2 (1955), 39--45. (As cited in \cite{Black}; not read.)
+\bibitem{GPS} P. W. Goldberg, C. H. Papadimitriou and R. Savani, The complexity of the homotopy method,
+equilibrium selection, and Lemke--Howson solutions, \emph{ACM Trans.\ Econ.\ Comput.} 1 (2013);
+arXiv:1006.5352.
+\bibitem{Goldfarb} D. Goldfarb, Worst-case complexity of the shadow simplex algorithm, Report, Department of
+Industrial Engineering and Operations Research, Columbia University, 1983; On the complexity of the simplex
+method, in \emph{Advances in Optimization and Numerical Analysis}, Kluwer, Dordrecht, 1994, 25--38. (Titles as
+cited in \cite{SvS}; \cite{AZ} cite them with slightly different titles. Not read.)
+\bibitem{LH} C. E. Lemke and J. T. Howson, Jr., Equilibrium points of bimatrix games, \emph{J. Soc.\
+Indust.\ Appl.\ Math.} 12 (1964), 413--423.
+\bibitem{Murty78} K. G. Murty, Computational complexity of complementary pivot methods, \emph{Math.\
+Programming Stud.} 7 (1978), 61--73. (As cited in \cite{Murty} and reproduced in Chapter~6 of
+\cite{MurtyBook}; not read.)
+\bibitem{Murty} K. G. Murty, Computational complexity of parametric linear programming, \emph{Math.\
+Programming} 19 (1980), 213--219.
+\bibitem{MurtyBook} K. G. Murty, \emph{Linear Complementarity, Linear and Nonlinear Programming}, Heldermann,
+1988, Chapter~6, Computational complexity of complementary pivot methods, 300--313. (Our copy of the
+chapter has no title page; the title and publisher of the book are given from memory.)
+\bibitem{SavaniThesis} R. Savani, \emph{Finding Nash equilibria of bimatrix games}, PhD thesis, London School
+of Economics, 2006.
+\bibitem{SvS04} R. Savani and B. von Stengel, Exponentially many steps for finding a Nash equilibrium in a
+bimatrix game, in \emph{Proc.\ 45th FOCS} (2004), 258--267; technical report LSE-CDAM-2004-03.
+\bibitem{SvS03} R. Savani and B. von Stengel, Long Lemke--Howson paths, CDAM Research Report LSE-CDAM-2003-14,
+2003.
+\bibitem{SvS} R. Savani and B. von Stengel, Hard-to-solve bimatrix games, \emph{Econometrica} 74 (2006),
+397--429.
+\bibitem{Theobald} T. Theobald, Enumerating the Nash equilibria of rank 1-games, arXiv:0709.1263 (2007).
+\bibitem{vS02} B. von Stengel, Computing equilibria for two-person games, in \emph{Handbook of Game Theory},
+Vol.~3, eds.\ R. J. Aumann and S. Hart, Elsevier, 2002, 1723--1759.
+\bibitem{vS07} B. von Stengel, Equilibrium computation for two-player games in strategic and extensive
+form, in \emph{Algorithmic Game Theory}, eds.\ N. Nisan et al., Cambridge University Press, 2007, 53--78.
+\bibitem{vS21} B. von Stengel, Finding Nash equilibria of two-player games, arXiv:2102.04580 (2021).
+\end{thebibliography}
+
+\end{document}

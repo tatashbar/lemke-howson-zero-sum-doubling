@@ -1,0 +1,5 @@
+n | size | bound 2^(n-1)-2 | rows of block 1 | columns of block 1 | min | max | ties | block 2 equal | pivot-free check
+1 | 2x2 | 0 | [4] | [4] | 4 | 4 | 0 | True | agrees (both polytopes simple; 4 and 4 vertices)
+2 | 4x4 | 0 | [8, 9] | [8, 11] | 8 | 11 | 0 | True | agrees (both polytopes simple; 17 and 16 vertices)
+3 | 6x6 | 2 | [16, 17, 21] | [16, 19, 23] | 16 | 23 | 0 | True | agrees (both polytopes simple; 68 and 64 vertices)
+4 | 8x8 | 6 | [32, 33, 37, 45] | [32, 35, 39, 47] | 32 | 47 | 0 | True | agrees (both polytopes simple; 265 and 256 vertices)

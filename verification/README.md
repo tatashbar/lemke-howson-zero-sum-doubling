@@ -1,7 +1,7 @@
 # Verification package
 
 For: "A doubling construction that makes the Lemke–Howson algorithm exponential from every starting label on
-zero-sum games" (version v1, 28 November 2026).
+zero-sum games" (version v1.1, 29 November 2026).
 
 Everything here is Python, standard library only (the module `fractions` for exact rational arithmetic).
 Tested with Python 3.11.0 on Windows. No packages to install, no data files, no network access.
@@ -18,7 +18,7 @@ Section 9). The three path-length programs were written independently of one ano
 | `program_A_original/` | the first program (27 November 2026) | – |
 | `program_B_second_reader/` | written for the second, independent derivation of the proofs (28 November 2026) | written without reusing program A; `checks2.py cross` imports program A only to compare the two |
 | `program_C_third/` | written for the adversarial reading (28 November 2026), from the textbook description of the algorithm | written without reading programs A and B |
-| `referee_checks/` | written for the reading of the whole manuscript and of Murty's texts (28 November 2026): `check_lemmas.py`, `check_param.py`, `check_doubling.py`, `murty_check.py`, `goldfarb_check.py` | an independently written check of the lemmas, of Theorem 2 and of the doubling theorem; `check_param.py` and `check_doubling.py` use program C for the Lemke–Howson paths and their own code for the numbers of pieces |
+| `referee_checks/` | written for the reading of the whole manuscript and of Murty's texts (28 November 2026): `check_lemmas.py`, `check_param.py`, `check_doubling.py`, `murty_check.py`, `goldfarb_check.py`; and, added on 29 November 2026 for version 1.1, `murty_rank1_check.py` | an independently written check of the lemmas, of Theorem 2 and of the doubling theorem; `check_param.py` and `check_doubling.py` use program C for the Lemke–Howson paths and their own code for the numbers of pieces; `murty_rank1_check.py` imports nothing from the other programs |
 
 ## One command per claim
 
@@ -38,7 +38,8 @@ project, on a computer that was running other jobs (so they are upper estimates)
 | The same ingredients, n ≤ 9 (program B) | `python program_B_second_reader/checks2.py special 9` | "facts (a),(b),(c) hold, both blocks, all i0 and j0" on every line |
 | Theorem 2 on 800 random small games, degenerate ones included | `python referee_checks/check_param.py 800 1 -3 3` | "800 games, 4770 paths, 2376 with ties; ... no violation of Theorem 2" |
 | Theorem 1 (doubling) on 438 instances from four other families | the eleven commands below | every instance line ends "OK" and every summary line says "counterexamples 0" |
-| Murty's theorems on his line and his 2^n intervals (n ≤ 6); the dictionary between his complementarity problem and Lemma 7 (p = 3, n ≤ 6); Murty's 1980 example in game form, one label and the doubled game (n = 2 to 5) | `python referee_checks/murty_check.py 6 5` | lines "A, B: all 2^n complementary vectors on Murty's intervals, in his order ...", "C (p = 3): all 2^n − 1 supports strictly complementary ...", and for n = 2..5 "D1 ... LH path with that missing label 12 / 22 / 40 / 74 pivots", "D2: l = 5 / 9 / 17 / 33 ... fewest pivots over row labels 18 / 31 / 51 / 87" |
+| Murty's theorems on his line and his 2^n intervals (n ≤ 6); for p = 3 and n ≤ 6, the vector D·u_S of Lemma 7 is a strictly complementary solution with support S of the complementarity problem of Murty's matrix with right-hand side α_S·π − 2·t_S·e, for every nonempty S (Section 8 of the paper); Murty's 1980 example in game form, one label and the doubled game (n = 2 to 5) | `python referee_checks/murty_check.py 6 5` | lines "A, B: all 2^n complementary vectors on Murty's intervals, in his order ...", "C (p = 3): all 2^n − 1 supports strictly complementary ...", and for n = 2..5 "D1 ... LH path with that missing label 12 / 22 / 40 / 74 pivots", "D2: l = 5 / 9 / 17 / 33 ... fewest pivots over row labels 18 / 31 / 51 / 87" |
+| Relation between Murty's matrix and von Stengel's rank-1 game (A, Aᵀ) (Section 8 of the paper, parts (a) and (b); Section 7, item (7)): identities; the line π − γe meets the interior of all 2^n cones; place of the rank-1 condition; symmetric equilibria (p = 2, 3, 4, n ≤ 7); all equilibria (p = 2, n ≤ 6; p = 3, n ≤ 5; p = 4, n ≤ 4) | `python referee_checks/murty_rank1_check.py 7 6` | as `outputs/murty_rank1_check_7_6.txt`: Part 1, three lines ending "True"; Part 2, for p = 2 "condition met in the interior for 1 sets, at an endpoint for 2^n − 2" and "distinct points 2^(n−1)", for p = 3 and 4 "in the interior for 2^n − 1 sets, at an endpoint for 0", on every line "outside for 0" and every comparison "True"; Part 3, for p = 2 "extreme equilibria" 1, 2, 4, 8, 16, 32, all symmetric, "largest 1", and for p = 3 and 4 "extreme equilibria" 2^n − 1 (under a minute) |
 | Goldfarb's deformed cube (as described by Amenta and Ziegler) in game form and its doubled game, d = 2 to 5 | `python referee_checks/goldfarb_check.py 5` | four lines; "shadow ... 2^d vertices", "l = 4 / 6 / 12 / 22", fewest pivots over all labels 14 / 23 / 39 / 64 |
 | The explicit games are nondegenerate for n ≤ 5 | `python program_B_second_reader/checks2.py nondeg 5` | as `outputs/B_out_nondeg.txt` (over an hour) |
 

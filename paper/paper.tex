@@ -30,7 +30,7 @@
 label on zero-sum games}
 \author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
 represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version v1, 28 November 2026}
+\date{Version v1.1, 29 November 2026}
 
 \begin{document}
 \maketitle
@@ -44,8 +44,8 @@ gives a doubling construction that makes all labels long at once. From any matri
 which the value of the parametrised zero-sum game $G-t\,\one b\T$ has $\ell$ linear pieces for $t\ge2$, we
 build a
 zero-sum game of twice the size on which every Lemke--Howson path, for every missing label of either player
-and every tie-breaking rule, has at least $\ell-2$ pivots. Applied to the rank-1 games of Adsul, Garg,
-Mehta, Sohoni and von Stengel (whose matrix is Murty's triangular matrix, rescaled) this gives explicit
+and every tie-breaking rule, has at least $\ell-2$ pivots. Applied to the rank-1 games with $2^n-1$
+equilibria of von Stengel (2012; reproduced in Adsul, Garg, Mehta, Sohoni and von Stengel) this gives explicit
 $2n\times 2n$ zero-sum games with integer payoffs of $O(n)$ bits and at least $2^n-3$ pivots from each of
 the $4n$ labels, although the games can be solved in polynomial time by linear programming. This addresses a
 point left open in the conclusions of Savani and von Stengel (2006). Exact computations for $n\le 9$ give
@@ -101,8 +101,15 @@ polynomially bounded entries suffice.
 \paragraph{What is and what is not claimed as a contribution.}
 (i) A tool, Theorem~\ref{thm:param}: on a zero-sum game the LH path with missing label $k$ is at least as
 long, up to two steps, as the parametric-objective path of that player's linear program in the coordinate
-direction $k$. This is the homotopy reading of the LH algorithm (see \cite{GPS}) in the zero-sum case. It may
-be known to specialists; we did not find it stated. (ii) The doubling, Theorem~\ref{thm:main}: any
+direction $k$. Its link to homotopy methods is the following, and no more. Lemma~\ref{lem:saddle} shows that
+every $k$-almost completely labelled pair, normalised, is a saddle point of the game in which row $k$
+receives a bonus $\lambda\ge0$; that is, it lies over the ray of games with the unit vector $e_k$ which the
+global Newton method of Govindan and Wilson \cite{GW} follows in the case of the LH algorithm with missing
+label $k$, as stated by Balthasar \cite[Section~3]{Balthasar} with reference to Govindan and Wilson. Only
+this direction is proved and used here, and only for zero-sum games; that the parameter is monotone along the
+path is not used, and the LH path is not identified with the path of the global Newton method. LH and other
+homotopy methods, such as the algorithm of van den Elzen and Talman, differ in general \cite{Balthasar}. The
+theorem may be known to specialists; we did not find it stated. (ii) The doubling, Theorem~\ref{thm:main}: any
 parametrised zero-sum game whose value has $\ell$ pieces gives a zero-sum game of twice the size on which
 the paths from all labels of both players have at least $\ell-2$ pivots. This removes the second obstacle
 named above. (Throughout, the pieces are counted for $t\ge2$. This is a normalisation: replacing $b$ by a
@@ -110,11 +117,19 @@ positive multiple rescales $t$, so any range of positive parameters can be broug
 
 Not new, and not claimed: one exponentially long label (by the sketch in Section~\ref{sec:related}, it
 follows from the classical examples together with the tool; Section~\ref{sec:comp} checks this by exact
-computation on Murty's own example); the matrix $A$, which is Murty's triangular matrix rescaled
-\cite{Murty78,Murty,MurtyBook}, used for rank-1 games by Adsul et al.\ \cite{AGMSvS}; Lemma~\ref{lem:a} and
-the number $2^n-1$ of pieces for that matrix, which are Murty's theorem \cite{Murty} in game form; and the
+computation on Murty's own example); the matrix $A$ and the rank-1 game $(A,A\T)$ with its $2^n-1$
+equilibria, one for each nonempty support, which are Theorem~1 of von Stengel \cite{vS12}, reproduced as
+Theorem~21 of \cite{AGMSvS}; the first statement of Lemma~\ref{lem:a}, which is that theorem; and the
 existence of exponentially long parametric linear programs \cite{Murty,Goldfarb,Black}. The bound $2^n-3$ of
-Corollary~\ref{cor:family} is the doubling applied to Murty's phenomenon.
+Corollary~\ref{cor:family} is the doubling applied to von Stengel's rank-1 games. The relation of the matrix
+$A$ to Murty's triangular matrix \cite{Murty78,Murty,MurtyBook} is stated exactly in
+Section~\ref{sec:related}: Murty's example is the degenerate boundary case $p=2$ of von Stengel's family, and
+the count $2^n-1$ is von Stengel's result.
+
+\paragraph{Changes from version 1.} The attribution of the explicit family is corrected (in version~1 the
+game and the count $2^n-1$ were credited to Murty and to \cite{AGMSvS}; they are due to von Stengel
+\cite{vS12}), the relation to Murty's example and the link to homotopy methods are stated exactly, and
+the references \cite{vS12,Balthasar,GW} are added. No theorem, proof, bound or table has changed.
 
 \section{The algorithm}\label{sec:alg}
 
@@ -394,28 +409,32 @@ and the restriction to $t\ge2$ (so that $s\ge 2/3$); no assumption on ties or on
 \section{An explicit family}\label{sec:family}
 
 Fix $p=3$ (any integer $p\ge 3$ works in what follows). Let $A=(a_{ij})$ be the $n\times n$ matrix of
-\cite{AGMSvS},
+von Stengel \cite[Theorem~1]{vS12} (reproduced in \cite{AGMSvS}, Theorem~21),
 \[
 a_{ij}=2p^{\,i+j}\ (j>i),\qquad a_{ii}=p^{\,2i},\qquad a_{ij}=0\ (j<i),
 \]
 and let $a_i=p^{\,i}$, $b_j=2p^{\,j}$. Then $A+A\T=ab\T$, and this matrix is symmetric. We take $G=A$ and this
 $b$ in Theorem~\ref{thm:main}.
 
-The matrix is Murty's: with $\tilde M(n)$ the lower triangular matrix with ones on the diagonal and twos below
-it \cite[p.~214]{Murty} and $D=\mathrm{diag}(p,\dots,p^{\,n})$ we have $A=D\,\tilde M(n)\T D$, and
-$A+A\T=ab\T$ is his remark that $\tilde M(n)+\tilde M(n)\T$ is the matrix of twos \cite[p.~300]{MurtyBook}.
-The next lemma is his theorem on the parametric program of $\tilde M(n)$ \cite{Murty} in game form (see
-Section~\ref{sec:related} for the dictionary); the existence part is in \cite{AGMSvS}. We include a proof for
-completeness and claim no novelty for it.
+By Theorem~1 of \cite{vS12}, for $p>2$ the game $(A,A\T)$ has rank $1$, is nondegenerate and has $2^n-1$
+Nash equilibria, one for each nonempty support. The matrix is related to Murty's triangular matrix: with
+$\tilde M(n)$ the lower triangular matrix with ones on the diagonal and twos below it \cite[p.~214]{Murty}
+and $D=\mathrm{diag}(p,\dots,p^{\,n})$ we have $A=D\,\tilde M(n)\T D$; von Stengel notes that Murty's linear
+program has the matrix $A$ with $p=1$, and writes that the payoffs of his game ``have been inspired by
+Murty's example, but are not systematically constructed from it'' \cite{vS12}. The exact relation is stated
+in Section~\ref{sec:related}; nothing in the proofs below is derived from Murty's theorems. The first
+statement of the next lemma is von Stengel's theorem, and the proof given for it is his argument in our
+notation. We include a proof for completeness and claim no novelty for it.
 
-\begin{lemma}[Murty; Adsul et al.]\label{lem:a}
+\begin{lemma}[von Stengel; Adsul et al.]\label{lem:a}
 For every nonempty $S\subseteq\{1,\dots,n\}$ there are $u_S\in\Delta_n$ with support $S$ and $\alpha_S>0$
 such that $(Au_S)_i=\alpha_S$ for $i\in S$ and $(Au_S)_i<\alpha_S$ for $i\notin S$. For every $u\in\R^n$ and
 $t=a\T u$ we have $(u\T A)_c=t\,b_c-(Au)_c$ for all $c$. Put $t_S=a\T u_S\in[p,p^{\,n}]$. Then $(u_S,u_S)$ is a
 saddle point of $A-t_S\one b\T$, and $u_S$ is the only optimal strategy of the column player in that game.
 \end{lemma}
 \begin{proof}
-The first two statements are in the proof of Theorem~21 of \cite{AGMSvS}; we include the argument. Write
+The first statement is shown in the proof of Theorem~1 of \cite{vS12} (reproduced as Theorem~21 of
+\cite{AGMSvS}), and the second is the rank-1 relation used there; we include the argument. Write
 $z_i=p^{\,i}u_i$. Then $(Au)_i=p^{\,i}\bigl(z_i+2\sum_{j>i}z_j\bigr)$. For $i\in S$ let
 $T_i=\sum_{j\in S,\,j\ge i}z_j$ and let $i^{+}$ be the next element of $S$ after $i$ (with $T_{i^+}=0$ if there
 is none). The equations $(Au)_i=\alpha$, $i\in S$, with $u$ supported on $S$, read $T_i+T_{i^{+}}=\alpha
@@ -539,45 +558,105 @@ missing has $12$, $22$, $40$, $74$ pivots (the value function of that label has 
 pieces); the number $\ell$ of Theorem~\ref{thm:main} is $5$, $9$, $17$, $33$; and on the doubled game the
 fewest pivots over all labels are $18$, $31$, $51$, $87$. So for this example the embedding of
 Section~\ref{sec:related} is a checked computation, and the doubling does not depend on the rank-1 games. The
-same program verifies Murty's theorems on his line and his $2^n$ intervals for $n\le6$, and the dictionary
-between his complementarity problem and Lemma~\ref{lem:a} for $p=3$, $n\le 6$.
+same program verifies Murty's theorems on his line and his $2^n$ intervals for $n\le6$, and, for $p=3$ and
+$n\le 6$, that for every nonempty $S$ the vector $Du_S$ of Lemma~\ref{lem:a} is a strictly complementary
+solution with support $S$ of the complementarity problem of $\tilde M(n)$ with right-hand side
+$\alpha_S\pi-2t_Se$ (notation of Section~\ref{sec:related}).
 (6) Goldfarb's cube in game form. For the deformed cube described in Section~\ref{sec:related} (with
 $\varepsilon=1/3$, $\gamma=1/16$, $d=2,\dots,5$) the shadow has $2^d$ vertices and the parametric value
 $\max[x_d+tx_{d-1}]$ has $2^{d-1}$ pieces. Written as a parametrised game by the same embedding, it gives a
 $(2d+1)\times(d+1)$ game with $\ell=4,6,12,22$ (the penalty region adds pieces), and on the doubled game the
 fewest pivots over all labels are $14$, $23$, $39$, $64$. So this classical example, too, can be used in
 Theorem~\ref{thm:main}; the statement is for these sizes only.
+(7) The relation between Murty's matrix and the game $(A,A\T)$ stated in Section~\ref{sec:related} (added in
+version~1.1). For $p=2,3,4$ and $n\le7$: the cones met by the line $\pi-\gamma e$, the place of the rank-1
+condition in each cone, and the symmetric equilibria, each checked directly in the game; this was computed by
+two separately written programs. For $p=2$ and $n\le6$ (and, as a control, $p=3$, $n\le5$ and $p=4$, $n\le4$):
+all Nash equilibria of $(A,A\T)$, by enumeration of the vertices of the best-response polytope; one program.
+That program is \texttt{murty\_rank1\_check.py} in the verification package.
 
 \section{Relation to earlier work, and what was not checked}\label{sec:related}
 
 \emph{Games.} Savani and von Stengel \cite{SvS04,SvS,SvS03} prove exponential LH paths from every label for
 games built from dual cyclic polytopes; these games are not zero-sum. Their conclusions state the zero-sum
-question in the form recalled in the introduction. Adsul et al.\ \cite{AGMSvS} prove that $(A,A\T)$ has rank
-$1$ and $2^n-1$ equilibria, and remark that their own enumeration path therefore has exponentially many
-segments; they add that Murty \cite{Murty} describes a parametrised linear program with a path of length
-$2^n$ and that the payoffs of their game were inspired by his example. They make no statement about the LH
-algorithm on rank-1 or zero-sum games. Theobald \cite{Theobald} gives a parametric simplex-type enumeration
-for rank-1 games. The homotopy reading of LH is used in \cite{GPS}.
+question in the form recalled in the introduction. Von Stengel \cite{vS12} proves (his Theorem~1) that for
+$p>2$ the game $(A,A\T)$ has rank $1$, is nondegenerate and has $2^n-1$ equilibria, and remarks that the path
+of the parametrised linear program of Adsul et al.\ therefore has exponentially many segments; he adds that
+Murty \cite{Murty} describes a parametrised linear program with a path of length $2^n$, whose matrix is $A$
+with $p=1$, and that the payoffs of his game were inspired by Murty's example but are not systematically
+constructed from it. The joint paper \cite{AGMSvS} reproduces the theorem (its Theorem~21). Neither paper
+makes a statement about the LH algorithm on rank-1 or zero-sum games. Theobald \cite{Theobald} gives a
+parametric simplex-type enumeration for rank-1 games.
 
-\emph{Murty.} The matrix $A$ is Murty's. With $\tilde M(n)$ the lower triangular matrix with ones on the
-diagonal and twos below it, introduced in \cite{Murty78} and used in \cite{Murty} and in Chapter~6 of
-\cite{MurtyBook}, we have $A=D\,\tilde M(n)\T D$ with $D=\mathrm{diag}(p,\dots,p^{\,n})$. Murty shows that the
+\emph{Homotopy methods.} Balthasar \cite{Balthasar} analyses the relations between the LH algorithm, the
+algorithm of van den Elzen and Talman and the global Newton method of Govindan and Wilson \cite{GW}. She
+states (Section~3, with reference to Govindan and Wilson) that the global Newton method for the ray of games
+$(A,B)\oplus\lambda\,(e_i,0)$, in which the unit vector $e_i$ is added to every column of the first player's
+matrix, corresponds to the LH algorithm with missing label $i$; and she shows by an example (Section~2) that
+the van den Elzen--Talman algorithm, started at a pure strategy and its best reply, in general finds a
+different equilibrium than the corresponding LH path. In the zero-sum case the game of that ray is
+$(M+\lambda e_k\one\T,-M)$, which has the same equilibria as the zero-sum game $M^{\lambda}$ of Section~3,
+because the two differ in the second player's payoffs by a term that does not depend on her strategy. What
+this note proves and uses is one direction only: by Lemma~\ref{lem:saddle}, every $k$-almost completely
+labelled pair, normalised, is an equilibrium of a game on that ray. We do not use that $\lambda$ is monotone
+along the LH path, we do not identify the LH path with the path of the global Newton method, and nothing here
+concerns the van den Elzen--Talman algorithm. The paths counted in this note are LH paths in the sense of
+Definition~\ref{def:seq} and Remark~\ref{rem:alg}. A homotopy description of LH is also used in \cite{GPS}.
+
+\emph{Murty, and the relation of the game $(A,A\T)$ to his example.} Let $\tilde M(n)$ be the lower
+triangular matrix with ones on the diagonal and twos below it, introduced in \cite{Murty78} and used in
+\cite{Murty} and in Chapter~6 of \cite{MurtyBook}. Murty shows that the
 line $\tilde q(n)-\gamma e$, with $\tilde q(n)=(2^n,\dots,2)$ and $e$ the vector of ones, crosses the interior
 of every one of the $2^n$ complementary cones of $\tilde M(n)$ \cite[Theorem~6.1]{MurtyBook}, and deduces
 $2^n$ pivots for the parametric complementarity algorithm, $2^n$ for Lemke's complementary pivot method with
 the covering vector $e$, and $2^n-1$ for a principal pivoting method \cite[Theorems~6.2 to~6.4]{MurtyBook}.
 In \cite{Murty} he shows that the parametric program $\min cz$, $w-\tilde M(n)z=\tilde q(n)-\lambda e$,
 $w,z\ge0$, has exactly $2^n$ optimality intervals, with a unique optimal basis in the interior of each, and
-notes that by duality the same holds for parametric costs. Lemma~\ref{lem:a} is this result in game form:
-for $\xi=Dx$, a row strategy $x$ of $A-t\one b\T$ has support $S$ and best-reply columns exactly $S$ if and
-only if $\xi$ solves the complementarity problem of $\tilde M(n)$ with right-hand side $\alpha\pi-2te$
-strictly, with support $S$, where $\pi_i=p^{-i}$; Murty's line is the case of ratio $2$ in place of $p$. It is
-a variant and not a formal consequence of his printed theorems (his program has a fixed linear cost and no
-normalisation, and we found no change of variables between the two), but the matrix, the direction of the
-parameter, the conclusion, and, for $p=3$ and $n\le6$ where we checked it, even the order of the supports
-along the line are his. Murty's results concern one complementarity problem, one line and one covering
-vector; they contain no statement on games, on the LH algorithm, on unit covering vectors or on every
-starting label.
+notes that by duality the same holds for parametric costs. Murty's results concern one complementarity
+problem, one line and one covering vector; they contain no statement on games, on the LH algorithm, on unit
+covering vectors or on every starting label.
+
+The game matrix of Section~\ref{sec:family} is related to $\tilde M(n)$ by $A\T=D\,\tilde M(n)\,D$ with
+$D=\mathrm{diag}(p,\dots,p^{\,n})$. Von Stengel \cite{vS12} notes that Murty's linear program has the matrix
+$A$ with $p=1$, and writes that the payoffs of his game ``have been inspired by Murty's example, but are not
+systematically constructed from it''. The exact relation that we can state has two parts. Write
+$\pi_i=p^{-i}$ and let $e$ be the vector of ones.
+
+(a) One player. For a row strategy $x$ and $\xi=Dx$, column $c$ of the zero-sum game $A-t\one b\T$ pays
+$p^{\,c}\bigl((\tilde M(n)\xi)_c-2t\bigr)$ against $x$. Hence $x$ has support $S$ and every column of $S$ is a
+best reply to $x$, with payoff $-\alpha$, if and only if $\xi$ is a complementary solution with support $S$
+of the problem $w=\tilde M(n)z+q$, $w,z\ge0$, $w\T z=0$ with $q=\alpha\pi-2te$, normalised by $\pi\T\xi=1$;
+the solution is strictly complementary exactly when the best replies are exactly the columns of $S$. For
+$\alpha>0$ only the direction $\pi-\gamma e$ of $q$ matters, with $\gamma=2t/\alpha$. For ratio $p=2$ this is
+the direction of Murty's line, since $\tilde q(n)=2^{\,n+1}\pi$, and his theorem says that the line meets the
+interior of all $2^n$ complementary cones (the cone of the empty set included, which corresponds to no
+strategy).
+
+(b) Both players. By the symmetry of the game and the parametrisation of rank-1 games in \cite{AGMSvS}, a
+pair $(x,x)$ is an equilibrium of $(A,A\T)$ if and only if (a) holds with $t=a\T x$. Then $t=e\T\xi$ and
+$\alpha=p^{\,s}\xi_s>0$ with $s=\max S$, and in terms of the solution $\xi_0=\xi/\alpha$ on the line the
+condition reads $e\T\xi_0=\gamma/2$. This scalar condition is not part of Murty's problem. For ratio $p=2$ it
+is met in the interior of a cone only for $S=\{1\}$. For every other nonempty $S$ it is met only at an
+endpoint of the interval in which the line crosses the cone of $S$, on the common face of the cones of $S$ and
+of $S$ with $s-1$ added or removed: if $s-1\in S$ its weight is zero, and if $s-1\notin S$ strategy $s-1$ is
+a best reply outside the support (this follows from the payoff $p^{\,s-1}\xi_{s-1}+2\alpha/p$ of strategy
+$s-1$). So the game $(A,A\T)$ with $p=2$ is degenerate (for $n=2$, both pure strategies pay $16$ against the
+pure strategy $2$); in exact computation it has $2^{\,n-1}$ symmetric equilibria for $n\le7$, and no other
+equilibria for $n\le6$. For $p=3$ and $p=4$ the condition
+is met in the interior of every cone with nonempty $S$, which gives the $2^n-1$ equilibria of von Stengel's
+theorem, and the line passes the cones in the same order as Murty's line.
+
+Status of (a) and (b). The identities, the equivalences and the statement on $s-1$ are proved by the lines
+above, for all $n$ and $p$. The statements on the cones met, on the place of the scalar condition, on the
+number of symmetric equilibria and on the order are computed, in exact arithmetic, for $n\le7$ and
+$p=2,3,4$; that the game with $p=2$ has no
+equilibria other than the $2^{\,n-1}$ symmetric ones is computed for $n\le6$
+(Section~\ref{sec:comp}, item~(7)). Murty's theorem on his line is quoted from his texts.
+
+Conclusion. In this description Murty's example is the degenerate boundary case $p=2$ of von Stengel's
+family, and the count $2^n-1$ needs $p>2$: it is von Stengel's result \cite{vS12}, and it is not a consequence
+of Murty's theorems. Lemma~\ref{lem:a} is proved in Section~\ref{sec:family} directly and uses nothing from
+Murty.
 
 \emph{Parametric linear programming; one long label is generic.} After Theorem~\ref{thm:param} this is the
 closest earlier work, and it is the part of the literature we have covered least. Murty \cite{Murty} and
@@ -648,8 +727,12 @@ conclusions), \cite{SvS03}, \cite{SvS04} in its technical report version, \cite{
 and Chapter~4), \cite{vS02}, \cite{vS07}, \cite{vS21}, \cite{Theobald}, the passages of \cite{AGMSvS} (arXiv
 version~4) on Murty, and Sections~1 to~3 of \cite{Black}. In the earlier, second reading the following were
 read or searched in full text: \cite{SvS}, \cite{SavaniThesis}, \cite{AGMSvS} (arXiv version~4), \cite{GPS},
-and four further papers that contain nothing on the question (arXiv:1211.2405, arXiv:1501.02243,
-arXiv:2501.10884, arXiv:2312.11063). In a third reading, made to check the comparison with \cite{Black},
+\cite{vS12}, and three further papers that contain nothing on the question (arXiv:1501.02243,
+arXiv:2501.10884, arXiv:2312.11063). In that reading \cite{vS12} was searched for statements on the LH
+algorithm on zero-sum games, of which it has none; version~1 nevertheless credited its Theorem~1 to
+\cite{AGMSvS} and to Murty, which is the error of attribution corrected in version~1.1. For version~1.1, \cite{vS12}
+was read in full, and Sections~1 to~3 of \cite{Balthasar} were read; \cite{GW} was not read: its
+bibliographic data are from Crossref, and the statement about the ray is taken from \cite{Balthasar}. In a third reading, made to check the comparison with \cite{Black},
 that paper was read in all four sections from its HTML version. Finally \cite{Murty} was read in full, and
 Chapter~6 of \cite{MurtyBook}, which reproduces the results of \cite{Murty78}, was read in full in two
 independent readings, one of them from the page images because the text layer of our copy has lost the
@@ -672,6 +755,9 @@ nondegenerate zero-sum game always about twice the number of pieces? (4) Expecte
 starting label on other zero-sum families, and smoothed analysis; the present construction, like that of
 \cite{SvS}, uses payoffs of very different magnitudes.
 
+\paragraph{Acknowledgement.} The author thanks Bernhard von Stengel for comments on version~1, which led to
+the corrected attribution of Lemma~\ref{lem:a} and to the reference to Balthasar's paper.
+
 \section{How this work was carried out}\label{sec:ai}
 
 This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the
@@ -687,11 +773,14 @@ Status of the claims. Theorem~\ref{thm:param} and the explicit family in its fir
 $2^{\,n-1}-2$) were checked by three independent AI-assisted readings, step by step: a second derivation, an
 adversarial reading on the four points of Section~6, and a reading of the whole manuscript in the manner of
 a referee. The doubling theorem in its general form was found in that last reading and checked line by line
-in a further independent reading. Lemma~\ref{lem:a} is Murty's result adapted to game form; the proof given
-here (the uniqueness statement and its use in Corollary~\ref{cor:family} for the bound $2^n-3$) was written
+in a further independent reading. The first statement of Lemma~\ref{lem:a} is von Stengel's theorem
+\cite{vS12}; the proof given here (the uniqueness statement and its use in Corollary~\ref{cor:family} for the bound $2^n-3$) was written
 out in that further reading from a sketch and then read line by line once more; it has had two readings.
 The results were confirmed by exact computation on the ranges stated in Section~\ref{sec:comp}; the
 path-length table was computed by three programs written independently of one another, without shared code.
+The statements on the relation to Murty's example added in version~1.1 (Section~\ref{sec:related}) were
+derived and computed twice, by separately written programs, on the ranges stated there; that the game with
+$p=2$ has no further equilibria rests on one program.
 The results are not machine-checked in a proof assistant. Novelty: not found in a bounded literature search
 (Section~\ref{sec:related} says what was searched and what was not).
 
@@ -701,6 +790,8 @@ bimatrix games, \emph{Operations Research} 69 (2021); arXiv:1812.04611v4 (2019),
 \bibitem{AZ} N. Amenta and G. M. Ziegler, Deformed products and maximal shadows of polytopes,
 preprint; published in \emph{Advances in Discrete and Computational Geometry}, Contemporary Mathematics 223,
 Amer.\ Math.\ Soc., 1999, 57--90. (We read the preprint; volume, year and pages are from a secondary list.)
+\bibitem{Balthasar} A. Balthasar, Equilibrium tracing in strategic-form games, \emph{Econ.\ Theory} 42
+(2010), 39--54.
 \bibitem{BirgeGana} J. R. Birge and A. Gana, paper in \emph{Math.\ Programming} 26 (1983) on the variable
 dimension algorithm and principal pivoting. (As cited in \cite{MurtyBook}; not read, title not checked.)
 \bibitem{Black} A. E. Black, Exponential lower bounds for many pivot rules for the simplex method,
@@ -714,6 +805,9 @@ arXiv:1006.5352.
 Industrial Engineering and Operations Research, Columbia University, 1983; On the complexity of the simplex
 method, in \emph{Advances in Optimization and Numerical Analysis}, Kluwer, Dordrecht, 1994, 25--38. (Titles as
 cited in \cite{SvS}; \cite{AZ} cite them with slightly different titles. Not read.)
+\bibitem{GW} S. Govindan and R. Wilson, A global Newton method to compute Nash equilibria, \emph{J. Econ.\
+Theory} 110 (2003), 65--86. (Bibliographic data from Crossref; not read. For the LH algorithm
+\cite{Balthasar} refers to the online supplement to this paper, also not read.)
 \bibitem{LH} C. E. Lemke and J. T. Howson, Jr., Equilibrium points of bimatrix games, \emph{J. Soc.\
 Indust.\ Appl.\ Math.} 12 (1964), 413--423.
 \bibitem{Murty78} K. G. Murty, Computational complexity of complementary pivot methods, \emph{Math.\
@@ -737,6 +831,7 @@ bimatrix game, in \emph{Proc.\ 45th FOCS} (2004), 258--267; technical report LSE
 Vol.~3, eds.\ R. J. Aumann and S. Hart, Elsevier, 2002, 1723--1759.
 \bibitem{vS07} B. von Stengel, Equilibrium computation for two-player games in strategic and extensive
 form, in \emph{Algorithmic Game Theory}, eds.\ N. Nisan et al., Cambridge University Press, 2007, 53--78.
+\bibitem{vS12} B. von Stengel, Rank-1 games with exponentially many Nash equilibria, arXiv:1211.2405 (2012).
 \bibitem{vS21} B. von Stengel, Finding Nash equilibria of two-player games, arXiv:2102.04580 (2021).
 \end{thebibliography}
 

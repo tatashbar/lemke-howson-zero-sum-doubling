@@ -1,6 +1,6 @@
 # A doubling construction that makes the Lemke–Howson algorithm exponential from every starting label on zero-sum games
 
-Version v1.1, 29 November 2026. Author: Tohid Atashbar (ORCID 0009-0006-9570-9427).
+Version v1.2, 30 November 2026. Author: Tohid Atashbar (ORCID 0009-0006-9570-9427).
 
 The paper is `paper/paper.pdf`.
 
@@ -46,6 +46,8 @@ paper; the statements on cones and equilibria are computed (n ≤ 7 for p = 2, 3
 p = 2 game for n ≤ 6).
 
 ## Changes from version 1
+
+Version 1.2 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
 
 Version 1.1 (29 November 2026) corrects an attribution: version 1 credited the game of the explicit family
 and the count 2^n − 1 to Murty and to Adsul et al.; they are due to von Stengel (arXiv:1211.2405, 2012). The
@@ -95,13 +97,11 @@ Nothing is machine-checked in a proof assistant. **The results have not yet been
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the
-author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
 decided which results to pursue, set the standards of verification, and required independent
 re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction
 the AI system was used to derive and check proofs, to write the programs, to run the computations and to
-draft the text. For ideation and for checks the author uses Anthropic's Claude models and his own tool,
-Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio. The author is
+draft the text. The author is
 responsible for the content and for any errors. The results have not yet been peer reviewed.
 
 ## Contents
@@ -122,7 +122,7 @@ Programs (`verification/**/*.py`): MIT License. See `LICENSE`.
 ## How to cite
 
 Tohid Atashbar, "A doubling construction that makes the Lemke–Howson algorithm exponential from every
-starting label on zero-sum games", version v1.1, 29 November 2026, Zenodo. DOI of version 1.1: https://doi.org/10.5281/zenodo.24654570 (all versions: https://doi.org/10.5281/zenodo.24636373 ; version 1.0: https://doi.org/10.5281/zenodo.24636374 ).
+starting label on zero-sum games", version v1.2, 30 November 2026, Zenodo. DOI of version 1.1: https://doi.org/10.5281/zenodo.24654570 (all versions: https://doi.org/10.5281/zenodo.24636373 ; version 1.0: https://doi.org/10.5281/zenodo.24636374 ).
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its
 Executive Board, or IMF management.

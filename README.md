@@ -1,6 +1,6 @@
 # A doubling construction that makes the Lemke–Howson algorithm exponential from every starting label on zero-sum games
 
-Version v1.2, 30 November 2026. Author: Tohid Atashbar (ORCID 0009-0006-9570-9427).
+Version v1.2, 30 November 2026. Author: Tohid Atashbar (ORCID 0009-0006-9907-2777).
 
 The paper is `paper/paper.pdf`.
 

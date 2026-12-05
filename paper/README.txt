@@ -1,4 +1,4 @@
-Source of paper.pdf (version v1.2, 30 November 2026).
+Source of paper.pdf (version v1.3, 5 December 2026).
 
 Build:   pdflatex paper.tex      (run it twice, for the cross-references)
 

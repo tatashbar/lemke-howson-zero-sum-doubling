@@ -30,7 +30,7 @@
 label on zero-sum games}
 \author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
 represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version v1.2, 30 November 2026}
+\date{Version v1.3, 5 December 2026}
 
 \begin{document}
 \maketitle
@@ -59,7 +59,11 @@ literature search, in which Murty's papers were read and Goldfarb's could not be
 The Lemke--Howson (LH) algorithm \cite{LH} finds one Nash equilibrium of a bimatrix game by complementary
 pivoting. Savani and von Stengel \cite{SvS04,SvS} constructed $d\times d$ games on which every LH path, for
 every choice of the missing label, has length at least proportional to $\varphi^{3d/4}\approx 1.43^{d}$.
-Their games are not zero-sum. In the conclusions of \cite{SvS} (and in Section~1.4 of Savani's thesis
+Their games are not zero-sum. For zero-sum games, the earlier survey of von Stengel
+\cite[Section~5]{vS02} states that the LH algorithm ``has exponential running time
+for some specifically constructed, even zero-sum, games''. The survey gives no construction and no
+reference for this, and does not say for which missing labels it holds.
+In the conclusions of the later paper \cite{SvS} (and in Section~1.4 of Savani's thesis
 \cite{SavaniThesis}) the zero-sum case is discussed and left aside: Lemke's algorithm applied to a linear
 program is the self-dual parametric simplex method, for which Murty \cite{Murty} and Goldfarb
 \cite{Goldfarb} gave exponential examples, but, in the authors' words, these results ``do not extend to the
@@ -115,7 +119,8 @@ the paths from all labels of both players have at least $\ell-2$ pivots. This re
 named above. (Throughout, the pieces are counted for $t\ge2$. This is a normalisation: replacing $b$ by a
 positive multiple rescales $t$, so any range of positive parameters can be brought into $[2,\infty)$.) (iii) One explicit instance with integer entries of $O(n)$ bits, Corollary~\ref{cor:family}.
 
-Not new, and not claimed: one exponentially long label (by the sketch in Section~\ref{sec:related}, it
+Not new, and not claimed: one exponentially long label (it is asserted for zero-sum games in
+\cite{vS02}, as quoted above, and by the sketch in Section~\ref{sec:related} it
 follows from the classical examples together with the tool; Section~\ref{sec:comp} checks this by exact
 computation on Murty's own example); the matrix $A$ and the rank-1 game $(A,A\T)$ with its $2^n-1$
 equilibria, one for each nonempty support, which are Theorem~1 of von Stengel \cite{vS12}, reproduced as
@@ -131,6 +136,9 @@ game and the count $2^n-1$ were credited to Murty and to \cite{AGMSvS}; they are
 \cite{vS12}), the relation to Murty's example and the link to homotopy methods are stated exactly, and
 the references \cite{vS12,Balthasar,GW} are added. No theorem, proof, bound or table has changed.
 Version~1.2 (30 November 2026) changes only the wording of Section~\ref{sec:ai}.
+Version~1.3 (5 December 2026) adds the reference to one sentence of \cite{vS02} on zero-sum games, which the
+earlier versions did not mention (first paragraph of this section and Section~\ref{sec:related}). No theorem,
+proof, bound or table has changed.
 
 \section{The algorithm}\label{sec:alg}
 
@@ -675,7 +683,9 @@ including their new polytopes with one large shadow, concern a single projection
 the paper contains no statement on long paths for many objectives or starting vertices at once, and nothing
 on Lemke's method or on games. One
 exponentially long label
-on a zero-sum game should not be regarded as new: given a linear program with an exponentially long
+on a zero-sum game should not be regarded as new. It is asserted, without a construction or a reference,
+in \cite[Section~5]{vS02} (the sentence quoted in the Introduction). By the following sketch it also follows from the classical
+examples: given a linear program with an exponentially long
 parametric-objective path, one can present the upper boundary of its polytope as a hypograph over a simplex
 one of whose facets is a level set of the auxiliary objective, replacing vertical walls by steep ones; the
 auxiliary objective then becomes a barycentric coordinate $x_k$, and Theorem~\ref{thm:param} gives a
@@ -726,7 +736,11 @@ manuscript the following were obtained in full text and searched for the terms z
 Murty, Goldfarb, parametric and rank, and the passages found were read: \cite{SvS} (in particular its
 conclusions), \cite{SvS03}, \cite{SvS04} in its technical report version, \cite{SavaniThesis} (Section~1.4
 and Chapter~4), \cite{vS02}, \cite{vS07}, \cite{vS21}, \cite{Theobald}, the passages of \cite{AGMSvS} (arXiv
-version~4) on Murty, and Sections~1 to~3 of \cite{Black}. In the earlier, second reading the following were
+version~4) on Murty, and Sections~1 to~3 of \cite{Black}. That reading did not record the sentence of
+\cite{vS02} quoted in the Introduction, although the sentence contains the term zero-sum; the sentence was found in a
+further search made on 5~December 2026 and is cited from version~1.3 on. It is quoted from the author's
+preprint of the chapter (page~33), in which it is the only statement on the running time of the LH
+algorithm on zero-sum games; the printed volume was not compared. In the earlier, second reading the following were
 read or searched in full text: \cite{SvS}, \cite{SavaniThesis}, \cite{AGMSvS} (arXiv version~4), \cite{GPS},
 \cite{vS12}, and three further papers that contain nothing on the question (arXiv:1501.02243,
 arXiv:2501.10884, arXiv:2312.11063). In that reading \cite{vS12} was searched for statements on the LH
@@ -747,7 +761,10 @@ vector on a matrix game. Murty's two texts contain neither: one line, one coveri
 Goldfarb's papers we know only through \cite{AZ,SvS,Black}, whose descriptions speak of a single projection
 or a single path. Consequently the claim of
 novelty for the doubling rests on this: Murty's texts as read, the remark of Savani and von Stengel that the
-examples of Murty and Goldfarb do not give long LH paths from every label, and a bounded search. A search that finds nothing
+examples of Murty and Goldfarb do not give long LH paths from every label, and a bounded search. The sentence of \cite{vS02} quoted in
+the Introduction gives no construction and does not mention the missing label; if it is read as a statement
+about every missing label, then what this note adds is a construction and a proof, not the assertion.
+A search that finds nothing
 does not establish novelty; the statements may be known to specialists and unwritten.
 
 Open questions. (1) Zero-sum games with polynomially bounded integer entries. (2) Is $Q_n$ nondegenerate for

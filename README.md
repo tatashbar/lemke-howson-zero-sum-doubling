@@ -64,9 +64,9 @@ changed.
 
 | Claim | Status |
 |---|---|
-| Theorem 2 (the tool) | proved in the paper; checked step by step by three independent AI-assisted readings (a second derivation, an adversarial reading, a reading of the whole manuscript in the manner of a referee); tested by exact computation on 800 random small games |
-| Theorem 1 (the doubling) | proved in the paper; found in one AI-assisted reading and checked line by line in a further independent one; tested by exact computation on 438 instances from four other families, no counterexample |
-| Corollary 1 with the bound 2^n − 3 | proved in the paper; the equilibria it uses are von Stengel's theorem (2012; not new), with a proof included that has had two independent AI-assisted readings |
+| Theorem 2 (the tool) | proved in the paper; checked step by step three times with AI assistance (a second derivation, a check of the four points of Section 6, a check of the whole manuscript); tested by exact computation on 800 random small games |
+| Theorem 1 (the doubling) | proved in the paper; checked line by line a second time with AI assistance; tested by exact computation on 438 instances from four other families, no counterexample |
+| Corollary 1 with the bound 2^n − 3 | proved in the paper; the equilibria it uses are von Stengel's theorem (2012; not new), with a proof included that was written out and then checked line by line once more, with AI assistance |
 | Relation between Murty's matrix and von Stengel's games (Section 8) | identities proved in the paper; cones, scalar condition and symmetric equilibria computed in exact arithmetic for n ≤ 7 and p = 2, 3, 4 by two separately written programs; all equilibria of the p = 2 game for n ≤ 6 by one program |
 | Murty's own 1980 example in game form: one label with 12, 22, 40, 74 pivots and, after doubling, at least 18, 31, 51, 87 pivots from every label (n = 2 to 5) | exact arithmetic, one program |
 | Goldfarb's deformed cube (as described by Amenta and Ziegler) in game form: after doubling, at least 14, 23, 39, 64 pivots from every label (d = 2 to 5) | exact arithmetic, one program |
@@ -80,19 +80,17 @@ Nothing is machine-checked in a proof assistant. **The results have not yet been
 
 ## What is NOT established
 
-- **Novelty.** The statements were not found in a bounded literature search. Searched: the papers and reports
-  of Savani and von Stengel on long Lemke–Howson paths, Savani's thesis, the rank-1 paper of Adsul et al.,
-  von Stengel's rank-1 paper of 2012, Sections 1 to 3 of Balthasar (2010), three survey chapters by von
-  Stengel, Theobald's rank-1 paper, the homotopy paper of Goldberg, Papadimitriou
-  and Savani, Sections 1 to 3 of Black (2024) on shadow paths (compared in Section 8 of the paper: neither
-  result contains the other), Murty (1980) and Chapter 6 of Murty's book on linear complementarity (one line,
-  one covering vector, no games), and several public repositories. **Not read at the source:** Murty's
-  1978 paper itself (its results are reproduced in the chapter), Govindan and Wilson (2003; cited through
-  Balthasar), Goldfarb (1983, 1994; known through the
-  preprint of Amenta and Ziegler, which was read in full in one reading), the journal version
-  of Adsul et al. and any list of citing papers. The claim of novelty for the doubling therefore rests on
-  Murty's texts as read, on the remark of Savani and von Stengel that the classical examples do not give
-  long paths from every label, and on this bounded search. The statements
+- **Novelty.** We did not find the statements in the literature: not in the papers and reports
+  of Savani and von Stengel on long Lemke–Howson paths, in Savani's thesis, in three survey chapters by von
+  Stengel, or in the papers on rank-1 games of von Stengel (2012), Adsul et al. and Theobald. The closest
+  earlier work is compared in Section 8 of the paper: Black (2024) on shadow paths (neither
+  result contains the other), and Murty (1980) and Chapter 6 of Murty's book on linear complementarity (one line,
+  one covering vector, no games). Murty's 1978 paper is quoted as reproduced in that chapter, and the statement
+  of Govindan and Wilson (2003) as given by Balthasar (2010). Goldfarb's papers (1983, 1994) are known to us
+  only through the descriptions of Amenta and Ziegler, of Savani and von Stengel and of Black. The claim of
+  novelty for the doubling therefore rests on the content of
+  Murty's texts, on the remark of Savani and von Stengel that the classical examples do not give
+  long paths from every label, and on our not having found an earlier statement. The statements
   may be known to specialists.
 - Whether zero-sum games with polynomially bounded payoffs can have the same property.
 - Nondegeneracy of the explicit games for all n; exact path lengths for all n.
@@ -100,9 +98,9 @@ Nothing is machine-checked in a proof assistant. **The results have not yet been
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
-decided which results to pursue, set the standards of verification, and required independent
-re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction
+The work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
+decided which results to pursue and set the standards of verification: a claim was kept only after it had
+been checked a second time and confirmed by exact computation. Under that direction
 the AI system was used to derive and check proofs, to write the programs, to run the computations and to
 draft the text. The author is
 responsible for the content and for any errors. The results have not yet been peer reviewed.

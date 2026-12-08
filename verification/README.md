@@ -16,9 +16,9 @@ Section 9). The three path-length programs were written independently of one ano
 | Folder | What it is | Relation to the others |
 |---|---|---|
 | `program_A_original/` | the first program (27 November 2026) | – |
-| `program_B_second_reader/` | written for the second, independent derivation of the proofs (28 November 2026) | written without reusing program A; `checks2.py cross` imports program A only to compare the two |
-| `program_C_third/` | written for the adversarial reading (28 November 2026), from the textbook description of the algorithm | written without reading programs A and B |
-| `referee_checks/` | written for the reading of the whole manuscript and of Murty's texts (28 November 2026): `check_lemmas.py`, `check_param.py`, `check_doubling.py`, `murty_check.py`, `goldfarb_check.py`; and, added on 29 November 2026 for version 1.1, `murty_rank1_check.py` | an independently written check of the lemmas, of Theorem 2 and of the doubling theorem; `check_param.py` and `check_doubling.py` use program C for the Lemke–Howson paths and their own code for the numbers of pieces; `murty_rank1_check.py` imports nothing from the other programs |
+| `program_B_second_reader/` | written for the second derivation of the proofs (28 November 2026) | written without reusing program A; `checks2.py cross` imports program A only to compare the two |
+| `program_C_third/` | written for a further check (28 November 2026), from the textbook description of the algorithm | written without reading programs A and B |
+| `referee_checks/` | written for the check of the whole manuscript and of the comparison with Murty's texts (28 November 2026): `check_lemmas.py`, `check_param.py`, `check_doubling.py`, `murty_check.py`, `goldfarb_check.py`; and, added on 29 November 2026 for version 1.1, `murty_rank1_check.py` | an independently written check of the lemmas, of Theorem 2 and of the doubling theorem; `check_param.py` and `check_doubling.py` use program C for the Lemke–Howson paths and their own code for the numbers of pieces; `murty_rank1_check.py` imports nothing from the other programs |
 
 ## One command per claim
 

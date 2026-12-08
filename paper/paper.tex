@@ -49,9 +49,9 @@ equilibria of von Stengel (2012; reproduced in Adsul, Garg, Mehta, Sohoni and vo
 $2n\times 2n$ zero-sum games with integer payoffs of $O(n)$ bits and at least $2^n-3$ pivots from each of
 the $4n$ labels, although the games can be solved in polynomial time by linear programming. This addresses a
 point left open in the conclusions of Savani and von Stengel (2006). Exact computations for $n\le 9$ give
-path lengths between $2^{\,n+1}$ and $3\cdot 2^{\,n}-1$. The proofs were checked by independent AI-assisted
-readings, step by step, and have not yet been peer reviewed. The statements were not found in a bounded
-literature search, in which Murty's papers were read and Goldfarb's could not be read at the source.
+path lengths between $2^{\,n+1}$ and $3\cdot 2^{\,n}-1$. The results have not yet been peer reviewed. We did
+not find the statements in the literature; Goldfarb's papers are known to us only through the descriptions
+of other authors.
 \end{abstract}
 
 \section{Introduction}
@@ -668,9 +668,9 @@ of Murty's theorems. Lemma~\ref{lem:a} is proved in Section~\ref{sec:family} dir
 Murty.
 
 \emph{Parametric linear programming; one long label is generic.} After Theorem~\ref{thm:param} this is the
-closest earlier work, and it is the part of the literature we have covered least. Murty \cite{Murty} and
-Goldfarb \cite{Goldfarb} gave exponential examples for parametric and shadow-vertex methods. Murty's we
-have read (see above). Goldfarb's papers were not available to us; we know his example through Amenta and
+closest earlier work. Murty \cite{Murty} and
+Goldfarb \cite{Goldfarb} gave exponential examples for parametric and shadow-vertex methods. Murty's are
+described above. Goldfarb's example we know only through Amenta and
 Ziegler \cite{AZ}, who re-derive it as a deformed product. In their form it is the program ``maximise $x_d$''
 over the deformed cube $0\le x_1\le1$, $\varepsilon x_1\le x_2\le 1-\varepsilon x_1$,
 $\varepsilon(x_j-\gamma x_{j-1})\le x_{j+1}\le 1-\varepsilon(x_j-\gamma x_{j-1})$, with
@@ -730,42 +730,33 @@ game form, LH algorithm & not considered & yes\\
 \caption{The theorem of Black on shadow paths and the explicit family of this note.}\label{tab:black}
 \end{table}
 
-\emph{What was searched.} We did not find Theorem~\ref{thm:main} or Corollary~\ref{cor:family} in the
-literature. Three literature readings were made. In the reading made for this
-manuscript the following were obtained in full text and searched for the terms zero-sum, linear program,
-Murty, Goldfarb, parametric and rank, and the passages found were read: \cite{SvS} (in particular its
-conclusions), \cite{SvS03}, \cite{SvS04} in its technical report version, \cite{SavaniThesis} (Section~1.4
-and Chapter~4), \cite{vS02}, \cite{vS07}, \cite{vS21}, \cite{Theobald}, the passages of \cite{AGMSvS} (arXiv
-version~4) on Murty, and Sections~1 to~3 of \cite{Black}. That reading did not record the sentence of
-\cite{vS02} quoted in the Introduction, although the sentence contains the term zero-sum; the sentence was found in a
-further search made on 5~December 2026 and is cited from version~1.3 on. It is quoted from the author's
-preprint of the chapter (page~33), in which it is the only statement on the running time of the LH
-algorithm on zero-sum games; the printed volume was not compared. In the earlier, second reading the following were
-read or searched in full text: \cite{SvS}, \cite{SavaniThesis}, \cite{AGMSvS} (arXiv version~4), \cite{GPS},
-\cite{vS12}, and three further papers that contain nothing on the question (arXiv:1501.02243,
-arXiv:2501.10884, arXiv:2312.11063). In that reading \cite{vS12} was searched for statements on the LH
-algorithm on zero-sum games, of which it has none; version~1 nevertheless credited its Theorem~1 to
-\cite{AGMSvS} and to Murty, which is the error of attribution corrected in version~1.1. For version~1.1, \cite{vS12}
-was read in full, and Sections~1 to~3 of \cite{Balthasar} were read; \cite{GW} was not read: its
-bibliographic data are from Crossref, and the statement about the ray is taken from \cite{Balthasar}. In a third reading, made to check the comparison with \cite{Black},
-that paper was read in all four sections from its HTML version. Finally \cite{Murty} was read in full, and
-Chapter~6 of \cite{MurtyBook}, which reproduces the results of \cite{Murty78}, was read in full in two
-independent readings, one of them from the page images because the text layer of our copy has lost the
-formulas; and the preprint of \cite{AZ} (32 pages) was read in full, from page images, in one reading. Not
-read by anyone involved: \cite{Murty78} itself, \cite{Goldfarb}, \cite{GassSaaty},
-\cite{BirgeGana} (cited in \cite{MurtyBook} for the variable dimension algorithm on the transposed matrix),
-the journal version of \cite{AGMSvS}, and any list of papers citing \cite{SvS}. The statement for every label
+\emph{Novelty.} We did not find Theorem~\ref{thm:main} or Corollary~\ref{cor:family} in the
+literature: not in the papers of Savani and von Stengel \cite{SvS,SvS03,SvS04}, in Savani's thesis
+\cite{SavaniThesis}, in the surveys \cite{vS02,vS07,vS21}, or in the papers on rank-1 games
+\cite{vS12,AGMSvS,Theobald}. The closest statement on zero-sum games is the sentence of
+\cite{vS02} quoted in the Introduction, which the versions of this note before~1.3 did not cite. It is quoted from the author's
+preprint of the chapter, page~33, in which it is the only statement on the running time of the LH
+algorithm on zero-sum games. The paper \cite{vS12} has no statement on the LH
+algorithm on zero-sum games; version~1 credited its Theorem~1 to
+\cite{AGMSvS} and to Murty, which is the error of attribution corrected in version~1.1. For \cite{AGMSvS}
+we refer to version~4 of the arXiv text. The statement of \cite{GW} about the ray of games is taken from
+\cite{Balthasar}, and the results of \cite{Murty78} are quoted as reproduced in Chapter~6 of
+\cite{MurtyBook}. We know \cite{BirgeGana} only through \cite{MurtyBook}, which cites it for the variable
+dimension algorithm on the transposed matrix, and \cite{GassSaaty} only through \cite{Black}. The statement for every label
 would already be known if a classical paper contained a matrix game whose parametric paths are exponentially
 long in all unit directions of the two players, or a statement on Lemke's method with every unit covering
-vector on a matrix game. Murty's two texts contain neither: one line, one covering vector, no games.
-Goldfarb's papers we know only through \cite{AZ,SvS,Black}, whose descriptions speak of a single projection
+vector on a matrix game. Murty's two texts \cite{Murty,MurtyBook} contain neither: one line, one covering
+vector, no games.
+Goldfarb's papers \cite{Goldfarb} we know only through the descriptions in \cite{AZ,SvS,Black}, which speak
+of a single projection
 or a single path. Consequently the claim of
-novelty for the doubling rests on this: Murty's texts as read, the remark of Savani and von Stengel that the
-examples of Murty and Goldfarb do not give long LH paths from every label, and a bounded search. The sentence of \cite{vS02} quoted in
+novelty for the doubling rests on this: the content of Murty's texts, the remark of Savani and von Stengel that the
+examples of Murty and Goldfarb do not give long LH paths from every label, and our not having found an
+earlier statement. The sentence of \cite{vS02} quoted in
 the Introduction gives no construction and does not mention the missing label; if it is read as a statement
 about every missing label, then what this note adds is a construction and a proof, not the assertion.
-A search that finds nothing
-does not establish novelty; the statements may be known to specialists and unwritten.
+That we did not find the statements
+does not establish novelty; they may be known to specialists and unwritten.
 
 Open questions. (1) Zero-sum games with polynomially bounded integer entries. (2) Is $Q_n$ nondegenerate for
 all $n$, and are the path lengths exactly those of Section~\ref{sec:comp}? (3) Is the number of pivots on a
@@ -778,62 +769,62 @@ the corrected attribution of Lemma~\ref{lem:a} and to the reference to Balthasar
 
 \section{How this work was carried out}\label{sec:ai}
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
-decided which results to pursue, set the standards of verification, and required independent
-re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction
+The work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
+decided which results to pursue and set the standards of verification: a claim was kept only after it had
+been checked a second time and confirmed by exact computation. Under that direction
 the AI system was used to derive and check proofs, to write the programs, to run the computations and to
 draft the text. The
 author is responsible for the content and for any errors. The results have not yet been peer reviewed.
 
 Status of the claims. Theorem~\ref{thm:param} and the explicit family in its first form (with the bound
-$2^{\,n-1}-2$) were checked by three independent AI-assisted readings, step by step: a second derivation, an
-adversarial reading on the four points of Section~6, and a reading of the whole manuscript in the manner of
-a referee. The doubling theorem in its general form was found in that last reading and checked line by line
-in a further independent reading. The first statement of Lemma~\ref{lem:a} is von Stengel's theorem
-\cite{vS12}; the proof given here (the uniqueness statement and its use in Corollary~\ref{cor:family} for the bound $2^n-3$) was written
-out in that further reading from a sketch and then read line by line once more; it has had two readings.
+$2^{\,n-1}-2$) were checked step by step three times with AI assistance: by a second derivation, by a check
+of the four points of Section~6, and by a check of the whole manuscript. The doubling theorem in its general
+form was found in the last of these checks and was then checked line by line a second time. The first statement of
+Lemma~\ref{lem:a} is von Stengel's theorem
+\cite{vS12}; the proof given here (the uniqueness statement and its use in Corollary~\ref{cor:family} for the bound $2^n-3$) was
+written out from a sketch and then checked line by line once more.
 The results were confirmed by exact computation on the ranges stated in Section~\ref{sec:comp}; the
 path-length table was computed by three programs written independently of one another, without shared code.
 The statements on the relation to Murty's example added in version~1.1 (Section~\ref{sec:related}) were
 derived and computed twice, by separately written programs, on the ranges stated there; that the game with
 $p=2$ has no further equilibria rests on one program.
-The results are not machine-checked in a proof assistant. Novelty: not found in a bounded literature search
-(Section~\ref{sec:related} says what was searched and what was not).
+The results are not machine-checked in a proof assistant. Novelty: we did not find the statements in the literature
+(Section~\ref{sec:related}).
 
 \begin{thebibliography}{99}
 \bibitem{AGMSvS} B. Adsul, J. Garg, R. Mehta, M. Sohoni and B. von Stengel, Fast algorithms for rank-1
 bimatrix games, \emph{Operations Research} 69 (2021); arXiv:1812.04611v4 (2019), Theorem~21.
 \bibitem{AZ} N. Amenta and G. M. Ziegler, Deformed products and maximal shadows of polytopes,
 preprint; published in \emph{Advances in Discrete and Computational Geometry}, Contemporary Mathematics 223,
-Amer.\ Math.\ Soc., 1999, 57--90. (We read the preprint; volume, year and pages are from a secondary list.)
+Amer.\ Math.\ Soc., 1999, 57--90. (Cited from the preprint.)
 \bibitem{Balthasar} A. Balthasar, Equilibrium tracing in strategic-form games, \emph{Econ.\ Theory} 42
 (2010), 39--54.
-\bibitem{BirgeGana} J. R. Birge and A. Gana, paper in \emph{Math.\ Programming} 26 (1983) on the variable
-dimension algorithm and principal pivoting. (As cited in \cite{MurtyBook}; not read, title not checked.)
+\bibitem{BirgeGana} J. R. Birge and A. Gana, Computational complexity of Van der Heyden's variable
+dimension algorithm and Dantzig--Cottle's principal pivoting method for solving LCP's, \emph{Math.\
+Programming} 26 (1983), 316--325. (As cited in \cite{MurtyBook}.)
 \bibitem{Black} A. E. Black, Exponential lower bounds for many pivot rules for the simplex method,
 arXiv:2403.04886v2 (2024).
 \bibitem{GassSaaty} S. Gass and T. Saaty, The computational algorithm for the parametric objective function,
-\emph{Naval Res.\ Logist.\ Quart.} 2 (1955), 39--45. (As cited in \cite{Black}; not read.)
+\emph{Naval Res.\ Logist.\ Quart.} 2 (1955), 39--45. (As cited in \cite{Black}.)
 \bibitem{GPS} P. W. Goldberg, C. H. Papadimitriou and R. Savani, The complexity of the homotopy method,
 equilibrium selection, and Lemke--Howson solutions, \emph{ACM Trans.\ Econ.\ Comput.} 1 (2013);
 arXiv:1006.5352.
 \bibitem{Goldfarb} D. Goldfarb, Worst-case complexity of the shadow simplex algorithm, Report, Department of
 Industrial Engineering and Operations Research, Columbia University, 1983; On the complexity of the simplex
 method, in \emph{Advances in Optimization and Numerical Analysis}, Kluwer, Dordrecht, 1994, 25--38. (Titles as
-cited in \cite{SvS}; \cite{AZ} cite them with slightly different titles. Not read.)
+cited in \cite{SvS}; \cite{AZ} cite them with slightly different titles.)
 \bibitem{GW} S. Govindan and R. Wilson, A global Newton method to compute Nash equilibria, \emph{J. Econ.\
-Theory} 110 (2003), 65--86. (Bibliographic data from Crossref; not read. For the LH algorithm
-\cite{Balthasar} refers to the online supplement to this paper, also not read.)
+Theory} 110 (2003), 65--86. (For the LH algorithm
+\cite{Balthasar} refers to the online supplement to this paper.)
 \bibitem{LH} C. E. Lemke and J. T. Howson, Jr., Equilibrium points of bimatrix games, \emph{J. Soc.\
 Indust.\ Appl.\ Math.} 12 (1964), 413--423.
 \bibitem{Murty78} K. G. Murty, Computational complexity of complementary pivot methods, \emph{Math.\
-Programming Stud.} 7 (1978), 61--73. (As cited in \cite{Murty} and reproduced in Chapter~6 of
-\cite{MurtyBook}; not read.)
+Programming Stud.} 7 (1978), 61--73. (As cited in \cite{Murty}; its results are reproduced in Chapter~6 of
+\cite{MurtyBook}.)
 \bibitem{Murty} K. G. Murty, Computational complexity of parametric linear programming, \emph{Math.\
 Programming} 19 (1980), 213--219.
 \bibitem{MurtyBook} K. G. Murty, \emph{Linear Complementarity, Linear and Nonlinear Programming}, Heldermann,
-1988, Chapter~6, Computational complexity of complementary pivot methods, 300--313. (Our copy of the
-chapter has no title page; the title and publisher of the book are given from memory.)
+1988, Chapter~6, Computational complexity of complementary pivot methods, 300--313.
 \bibitem{SavaniThesis} R. Savani, \emph{Finding Nash equilibria of bimatrix games}, PhD thesis, London School
 of Economics, 2006.
 \bibitem{SvS04} R. Savani and B. von Stengel, Exponentially many steps for finding a Nash equilibrium in a

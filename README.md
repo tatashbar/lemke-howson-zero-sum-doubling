@@ -1,6 +1,6 @@
 # A doubling construction that makes the Lemke–Howson algorithm exponential from every starting label on zero-sum games
 
-Version v1.3, 5 December 2026. Author: Tohid Atashbar (ORCID 0009-0006-9907-2777).
+Version v1.4, 14 December 2026. Author: Tohid Atashbar (ORCID 0009-0006-9907-2777).
 
 The paper is `paper/paper.pdf`.
 
@@ -29,7 +29,9 @@ by choosing one pure strategy (a "missing label") out of all the strategies of b
 **Not new, and not claimed:** one exponentially long label (exponential running time on some zero-sum games is
 asserted, without a construction, in von Stengel's 2002 survey, and one long label follows from the classical
 examples of parametric linear programming together with item 1; the paper checks this by exact computation on Murty's
-own example); the game of the explicit family and its 2^n − 1 equilibria, one for each nonempty support,
+own example); long paths from every row label of one player on games that are not square, which follow from a
+theorem of A. E. Black and L. Xue (arXiv:2607.11628, 2026) together with item 1 (Section 8 of the paper);
+the game of the explicit family and its 2^n − 1 equilibria, one for each nonempty support,
 which are Theorem 1 of B. von Stengel, "Rank-1 games with exponentially many Nash equilibria",
 arXiv:1211.2405 (2012), reproduced as Theorem 21 of Adsul et al.; the first statement of Lemma 7, which is
 that theorem; the existence of exponentially long parametric linear programs (Murty, Goldfarb, Black). The
@@ -47,6 +49,8 @@ paper; the statements on cones and equilibria are computed (n ≤ 7 for p = 2, 3
 p = 2 game for n ≤ 6).
 
 ## Changes from version 1
+
+Version 1.4 (14 December 2026) adds the relation to a theorem of A. E. Black and L. Xue (arXiv:2607.11628, 2026) on shadow paths: together with the tool of this paper (Theorem 2) it gives long Lemke–Howson paths from all labels of one player, on games that are not square and whose entries are not controlled; it does not give the doubling theorem, the explicit square games with payoffs of O(n) bits, or long paths from the labels of both players. The abstract, the Introduction and the section on earlier work now say this. The same section also reports an example of A. E. Black (personal communication) on how polynomial bit size can be reached in a statement of the type of his earlier theorem on shadow paths. No theorem, proof, bound, table, certificate or program has changed.
 
 Version 1.3 (5 December 2026) adds the reference to one sentence of von Stengel's survey in the Handbook of Game Theory (2002, Section 5), which says that the Lemke–Howson algorithm has exponential running time for some specifically constructed, even zero-sum, games; the survey gives no construction or reference for it and does not say for which starting labels it holds. Earlier versions did not mention this sentence. It is now quoted in the Introduction and cited in the section on earlier work. No statement, proof, number, certificate or program has changed.
 
@@ -123,7 +127,7 @@ Programs (`verification/**/*.py`): MIT License. See `LICENSE`.
 ## How to cite
 
 Tohid Atashbar, "A doubling construction that makes the Lemke–Howson algorithm exponential from every
-starting label on zero-sum games", version v1.3, 5 December 2026, Zenodo. DOI of version 1.3: https://doi.org/10.5281/zenodo.24850963 (all versions: https://doi.org/10.5281/zenodo.24636373 ; version 1.2: https://doi.org/10.5281/zenodo.24671952 ; version 1.1: https://doi.org/10.5281/zenodo.24654570 ; version 1.0: https://doi.org/10.5281/zenodo.24636374 ).
+starting label on zero-sum games", version v1.4, 14 December 2026, Zenodo. DOI of all versions: https://doi.org/10.5281/zenodo.24636373 (version 1.3: https://doi.org/10.5281/zenodo.24850963 ; version 1.2: https://doi.org/10.5281/zenodo.24671952 ; version 1.1: https://doi.org/10.5281/zenodo.24654570 ; version 1.0: https://doi.org/10.5281/zenodo.24636374 ).
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its
 Executive Board, or IMF management.

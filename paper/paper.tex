@@ -30,7 +30,7 @@
 label on zero-sum games}
 \author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
 represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version v1.3, 5 December 2026}
+\date{Version v1.4, 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -39,8 +39,10 @@ represent the views of the IMF, its Executive Board, or IMF management.}}
 On a zero-sum game, the Lemke--Howson path with missing label $k$ follows the solutions of a linear program
 with a parametric objective, in which strategy $k$ receives a bonus that shrinks to zero; its length is at
 least the number of linear pieces of the parametric value function, minus two. That parametric paths can be
-exponentially long is classical (Murty; Goldfarb), so one exponentially long label is not new. This note
-gives a doubling construction that makes all labels long at once. From any matrix $G$ and vector $b$ for
+exponentially long is classical (Murty; Goldfarb), so one exponentially long label is not new; long paths
+from all labels of one player also follow, on games that are not square, from a recent theorem of Black and
+Xue together with this tool. This note
+gives a doubling construction that makes all labels of both players long at once. From any matrix $G$ and vector $b$ for
 which the value of the parametrised zero-sum game $G-t\,\one b\T$ has $\ell$ linear pieces for $t\ge2$, we
 build a
 zero-sum game of twice the size on which every Lemke--Howson path, for every missing label of either player
@@ -122,7 +124,9 @@ positive multiple rescales $t$, so any range of positive parameters can be broug
 Not new, and not claimed: one exponentially long label (it is asserted for zero-sum games in
 \cite{vS02}, as quoted above, and by the sketch in Section~\ref{sec:related} it
 follows from the classical examples together with the tool; Section~\ref{sec:comp} checks this by exact
-computation on Murty's own example); the matrix $A$ and the rank-1 game $(A,A\T)$ with its $2^n-1$
+computation on Murty's own example); long paths from every row label of one player, which, by the argument
+in Section~\ref{sec:related}, follow from the theorem of Black and Xue \cite{BX} together with the tool, on
+games that are not square; the matrix $A$ and the rank-1 game $(A,A\T)$ with its $2^n-1$
 equilibria, one for each nonempty support, which are Theorem~1 of von Stengel \cite{vS12}, reproduced as
 Theorem~21 of \cite{AGMSvS}; the first statement of Lemma~\ref{lem:a}, which is that theorem; and the
 existence of exponentially long parametric linear programs \cite{Murty,Goldfarb,Black}. The bound $2^n-3$ of
@@ -139,6 +143,10 @@ Version~1.2 (30 November 2026) changes only the wording of Section~\ref{sec:ai}.
 Version~1.3 (5 December 2026) adds the reference to one sentence of \cite{vS02} on zero-sum games, which the
 earlier versions did not mention (first paragraph of this section and Section~\ref{sec:related}). No theorem,
 proof, bound or table has changed.
+Version~1.4 (14 December 2026) adds the relation to a theorem of Black and Xue \cite{BX}: together with
+Theorem~\ref{thm:param} it gives long paths from all labels of one player on games that are not square
+(abstract, this section and Section~\ref{sec:related}). It also reports an example of A.~E.~Black on the
+size of the numbers (Section~\ref{sec:related}). No theorem, proof, bound or table has changed.
 
 \section{The algorithm}\label{sec:alg}
 
@@ -707,7 +715,9 @@ player. Table~\ref{tab:black} compares the statements. Neither contains the othe
 auxiliary objectives in the normal cone of one starting vertex. The auxiliary objectives of the row labels
 are the barycentric coordinates $x_1,\dots,x_m$; they sum to one, so their gradients sum to zero and cannot
 all lie in one pointed cone: at least one row label is outside. (A positive answer to his Open Problem~3.7,
-whether every shadow of some family of polytopes is exponential, would cover all row labels; it is open.) A
+whether every shadow of some family of polytopes is exponential, would cover all row labels. The later
+theorem of Black and Xue \cite{BX}, discussed below, fixes the objective instead of the starting vertex, and
+this already covers all row labels.) A
 column label is not a shadow path of the row player's polyhedron at all: the subsidy on column $j$ shifts
 one constraint of $D$. Conversely, our theorems control one auxiliary objective at each pure strategy and
 say nothing about other auxiliary objectives.
@@ -730,6 +740,49 @@ game form, LH algorithm & not considered & yes\\
 \caption{The theorem of Black on shadow paths and the explicit family of this note.}\label{tab:black}
 \end{table}
 
+\emph{Black and Xue.} Black and Xue \cite{BX} prove (their Theorem~3.14 and the remark after it) that for each $d\ge3$ there is a
+$(d+1)$-dimensional polyhedron $P$ with $(2d+1)(d+1)$ facets, all of whose outer facet normals have positive
+last coordinate, such that for every nonzero $c\in\R^d$ the ray $\{(\lambda c,1):\lambda\ge0\}$ meets the
+interiors of the normal cones of at least $2^{d-1}$ vertices of $P$. With one more facet $P$ becomes a
+polytope (their Corollary~3.15), and they deduce that every coherent monotone path for the objective
+$e_{d+1}$ has length at least $2^{d-1}-1$ (Theorem~1.1), that so has the shadow path from $w=e_{d+1}$ towards
+every $c$ orthogonal to $w$ (Corollary~1.3), and that the parametric program with objective $w+\lambda c$
+has at least $2^{d-1}$ optimal solutions for every $c$ linearly independent of $w$ (Corollary~1.5). The
+polyhedron is obtained from the classical one-projection examples by linear maps and successive cuts,
+with constants chosen sufficiently small or large; no coordinates and no bound on the size of the numbers
+are stated, and games are not considered. Through Theorem~\ref{thm:param} their result bears on the row
+labels. Since all outer normals point upward, $P=\{(u,z):z\le\min_jf_j(u)\}$ for affine functions
+$f_1,\dots,f_{n'}$ on $\R^d$, $n'=(2d+1)(d+1)$. Take a $d$-simplex with vertices $q_1,\dots,q_{d+1}$ whose
+interior contains the projections of all vertices of $P$, and the zero-sum game with
+$M_{ij}=f_j(q_i)$. Its polyhedron $D$ of Section~3 is the image of the part of $P$ over the simplex under the
+affine map that takes $u$ to its barycentric coordinates; every vertex of $P$ is mapped to a vertex of $D$
+at which the same constraints are tight, so the two normal cones correspond, and the objective $v+\lambda x_k$ corresponds, up to a constant, to $(\lambda g_k,1)$, where
+$g_k\ne0$ is the gradient of the $k$-th barycentric coordinate. Each such vertex is the unique maximiser
+over $D$ on an open interval of $\lambda$, and different vertices give different pieces. So $V_k$ has at least $2^{d-1}$ pieces, and
+Theorem~\ref{thm:param} gives at least $2^{d-1}-2$ pivots for every row label of this
+$(d+1)\times(2d+1)(d+1)$ game. The argument says nothing about the column labels: a subsidy on a column
+shifts a constraint of $D$ and is not a direction of objectives on it. So their theorem, read in this way,
+gives long paths from all labels of one player, on games that are not square and whose entries are not
+controlled, with bound $2^{\sqrt{N/2}-2}-2$ in the total number $N=2(d+1)^2$ of pure strategies (that is, $2^{m-2}-2$ in
+the number $m=d+1$ of rows), and it
+covers every direction $c$, not only the coordinate directions. Corollary~\ref{cor:family} gives long
+paths from all $4n$ labels of both players on explicit square games with integer entries of $O(n)$ bits,
+with bound $2^{N/4}-3$ for $N=4n$, and Theorem~\ref{thm:main} applies to any parametrised zero-sum game.
+
+\emph{Size of the numbers.} Neither \cite{Black} nor \cite{BX} bounds the size of the numbers. For a
+statement of the type of \cite[Theorem~1.1]{Black}, A.~E.~Black (personal communication, 14 December 2026)
+has described a polytope of polynomial bit size. Start from the dual of Murty's parametric program
+\cite{Murty}, for which the parametric program between the objectives $(1,\dots,1)$ and
+$(1,2,\dots,2^{n-1})$ has exponentially many optima; the argument extends to $(1,\dots,1)$ and every
+objective $r$ with $r_1>0$ and $2r_i\le r_{i+1}$ for $1\le i<n$. These objectives form a cone. Intersect the
+polytope with a translate, of polynomial bit size, of the polar of that cone, placed so that it cuts off only the optimum
+for $(1,2,\dots,2^{n-1})$. The resulting polytope has polynomial size and a vertex at which the objectives
+that are optimised are exactly those with $r_1\ge0$ and $2r_i\le r_{i+1}$, so every shadow path from that
+vertex to the maximum of $(1,\dots,1)$ is exponentially long. We report the example as he described it and
+have not written out the details. It concerns the size of the numbers in a statement about one starting
+vertex. For the games of this note, Corollary~\ref{cor:family} bounds the bit length of each entry by $O(n)$; whether
+polynomially bounded entries suffice remains open.
+
 \emph{Novelty.} We did not find Theorem~\ref{thm:main} or Corollary~\ref{cor:family} in the
 literature: not in the papers of Savani and von Stengel \cite{SvS,SvS03,SvS04}, in Savani's thesis
 \cite{SavaniThesis}, in the surveys \cite{vS02,vS07,vS21}, or in the papers on rank-1 games
@@ -746,7 +799,8 @@ dimension algorithm on the transposed matrix, and \cite{GassSaaty} only through 
 would already be known if a classical paper contained a matrix game whose parametric paths are exponentially
 long in all unit directions of the two players, or a statement on Lemke's method with every unit covering
 vector on a matrix game. Murty's two texts \cite{Murty,MurtyBook} contain neither: one line, one covering
-vector, no games.
+vector, no games. The recent paper \cite{BX} contains no game either; read as above, its polyhedra give long
+paths from all labels of one player, and nothing about those of the other.
 Goldfarb's papers \cite{Goldfarb} we know only through the descriptions in \cite{AZ,SvS,Black}, which speak
 of a single projection
 or a single path. Consequently the claim of
@@ -765,7 +819,8 @@ starting label on other zero-sum families, and smoothed analysis; the present co
 \cite{SvS}, uses payoffs of very different magnitudes.
 
 \paragraph{Acknowledgement.} The author thanks Bernhard von Stengel for comments on version~1, which led to
-the corrected attribution of Lemma~\ref{lem:a} and to the reference to Balthasar's paper.
+the corrected attribution of Lemma~\ref{lem:a} and to the reference to Balthasar's paper. The author also thanks
+Alexander Black for the example on the size of the numbers reported in Section~\ref{sec:related}.
 
 \section{How this work was carried out}\label{sec:ai}
 
@@ -804,6 +859,8 @@ dimension algorithm and Dantzig--Cottle's principal pivoting method for solving 
 Programming} 26 (1983), 316--325. (As cited in \cite{MurtyBook}.)
 \bibitem{Black} A. E. Black, Exponential lower bounds for many pivot rules for the simplex method,
 arXiv:2403.04886v2 (2024).
+\bibitem{BX} A. E. Black and L. Xue, Any proof of polynomial Hirsch must be completely incoherent,
+arXiv:2607.11628v1 (2026).
 \bibitem{GassSaaty} S. Gass and T. Saaty, The computational algorithm for the parametric objective function,
 \emph{Naval Res.\ Logist.\ Quart.} 2 (1955), 39--45. (As cited in \cite{Black}.)
 \bibitem{GPS} P. W. Goldberg, C. H. Papadimitriou and R. Savani, The complexity of the homotopy method,

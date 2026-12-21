@@ -126,8 +126,7 @@ Programs (`verification/**/*.py`): MIT License. See `LICENSE`.
 
 ## How to cite
 
-Tohid Atashbar, "A doubling construction that makes the Lemke–Howson algorithm exponential from every
-starting label on zero-sum games", version v1.4, 14 December 2026, Zenodo. DOI of version 1.4: https://doi.org/10.5281/zenodo.25212806 (all versions: https://doi.org/10.5281/zenodo.24636373 ; version 1.3: https://doi.org/10.5281/zenodo.24850963 ; version 1.2: https://doi.org/10.5281/zenodo.24671952 ; version 1.1: https://doi.org/10.5281/zenodo.24654570 ; version 1.0: https://doi.org/10.5281/zenodo.24636374 ).
+Atashbar, T. (2026). *A doubling construction that makes the Lemke–Howson algorithm exponential from every starting label on zero-sum games.* Version 1.4, 14 December 2026. https://doi.org/10.5281/zenodo.24636373 (all versions); https://github.com/tatashbar/lemke-howson-zero-sum-doubling.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its
 Executive Board, or IMF management.
